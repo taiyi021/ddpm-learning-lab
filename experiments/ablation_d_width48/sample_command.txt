@@ -1,0 +1,1 @@
+PYTHON="D:/conda_envs/pytorch/python.exe" python src/sample.py --ckpt experiments/ablation_d_width48/ckpt_last.pt --seed 123 --n 64

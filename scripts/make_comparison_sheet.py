@@ -48,7 +48,13 @@ def main():
         (args.left_image, args.left_label, gap, teal),
         (args.right_image, args.right_label, gap * 2 + cell, amber),
     ]:
-        draw.text((x, top), label, font=f_label, fill=color)
+        f = f_label
+        for sz in range(21, 13, -1):
+            cand = load_font(sz)
+            if draw.textlength(label, font=cand) <= cell:
+                f = cand
+                break
+        draw.text((x, top), label, font=f, fill=color)
         im = Image.open(img_path).convert("L").resize((cell, cell), Image.Resampling.LANCZOS)
         canvas.paste(im.convert("RGB"), (x, top + label_h))
         draw.rectangle([x, top + label_h, x + cell, top + label_h + cell], outline=(210, 222, 218), width=2)

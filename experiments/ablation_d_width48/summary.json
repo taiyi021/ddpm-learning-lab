@@ -1,0 +1,71 @@
+{
+  "experiment": "ablation_d_width48",
+  "config_path": "configs\\ablation_d_width48.json",
+  "config": {
+    "experiment": "ablation_d_width48",
+    "dataset": "MNIST",
+    "data_root": "D:/迅雷下载/2026-12-14-00-42-00/ddpm_handbook/data",
+    "seed": 42,
+    "T": 1000,
+    "beta_schedule": "linear",
+    "beta_start": 0.0001,
+    "beta_end": 0.02,
+    "prediction_type": "epsilon",
+    "model": {
+      "base_channels": 48,
+      "time_emb_dim": 128,
+      "groups": 8
+    },
+    "batch_size": 128,
+    "lr": 0.0002,
+    "weight_decay": 0.0001,
+    "grad_clip_norm": 1.0,
+    "ema_decay": 0.995,
+    "steps": 2500,
+    "log_every": 25,
+    "ckpt_every": 500,
+    "out_dir": "experiments/ablation_d_width48"
+  },
+  "env": {
+    "python": "3.9.25",
+    "platform": "Windows-10-10.0.19041-SP0",
+    "torch": "2.8.0+cu128",
+    "torch_cuda": "12.8",
+    "cuda_available": true,
+    "device": "cuda",
+    "git_branch": "exp/ddpm-learning",
+    "git_commit": "d20c140",
+    "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU",
+    "vram_gb": 6.0
+  },
+  "git_commit_at_run": "d20c140",
+  "params": {
+    "total": 2109009,
+    "trainable": 2109009
+  },
+  "dataset": {
+    "name": "MNIST",
+    "train_size": 60000,
+    "batch_size": 128
+  },
+  "steps": 2500,
+  "elapsed_sec": 254.131,
+  "sec_per_step": 0.1017,
+  "first_logged_loss": 0.301584,
+  "last_logged_loss": 0.025859,
+  "min_logged_loss": 0.025584,
+  "loss_drop_pct": 91.43,
+  "ema_decay": 0.995,
+  "ema_num_updates": 2500,
+  "ema_raw_l2_diff": 1.942808,
+  "peak_cuda_mem_mb": 999.2,
+  "checkpoints": [
+    "ckpt_last.pt",
+    "ckpt_step0500.pt",
+    "ckpt_step1000.pt",
+    "ckpt_step1500.pt",
+    "ckpt_step2000.pt",
+    "ckpt_step2500.pt"
+  ],
+  "ckpt_reload_ok": true
+}

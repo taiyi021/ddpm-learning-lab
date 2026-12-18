@@ -57,3 +57,24 @@
 - **失败实验记录**：无失败。
 - **可迁移方法**：训练过程固定数据/种子/日志间隔，checkpoint 以“模型+EMA+配置+更新数”整体保存；保存后用独立模型结构重载并做边界前向检查；摘要中记录 EMA 与 raw 的 L2 差异作为后续采样对照的前置信息。
 - **下一步**：基于 `ckpt_last.pt`（step 2500）实现 DDPM 祖先采样（Phase 3），固定噪声种子输出 8×8 sample grid，并记录采样耗时；ablation 留到 Phase 4。
+
+## 2026-12-19 · Phase 3 · Baseline 祖先采样
+
+- **目标**：加载 baseline `ckpt_last.pt` 的 EMA 权重做 DDPM 祖先采样，固定 seed=123 生成 64 张 8×8 网格并记录耗时与确定性检查。
+- **新增**：`src/sample.py`（逆向循环 t=1000→1；$\mu_\theta=(x_t-\frac{\beta_t}{\sqrt{1-\bar\alpha_t}}\epsilon_\theta)/\sqrt{\alpha_t}$；t>1 加 $\sqrt{\beta_t}z$，t=1 不加噪声；$\sigma_t^2=\beta_t$）；`scripts/run_phase3.sh`；`scripts/make_comparison_sheet.py`。
+- **命令**：`PYTHON="D:/conda_envs/pytorch/python.exe" python src/sample.py --ckpt experiments/baseline_linear_eps_ema/ckpt_last.pt --seed 123 --n 64`
+- **结果**：elapsed 8.50 s（8.5 ms/step，132.8 ms/image），峰值显存 88.4 MB；样本统计 mean −0.6341 / std 0.5388；确定性检查两次 n=4 同 seed 最大差 0.0（`determinism_check=true`）；采样图 `experiments/baseline_linear_eps_ema/sample_grid.png`（8×8，96 px/格，240 dpi 元数据）。多数样本为可辨认数字笔画，少数为噪声块；定性观察，未做 FID/KID。
+- **commit**：`1e5a755` feat: add DDPM ancestral sampling and baseline sample grid。
+
+## 2026-12-19 · Ablation D · 加宽 UNet（width 32 → 48）
+
+- **Question/Hypothesis**：同预算加宽是否能提升样本质量、代价多大；预期容量增大带来收益，但小预算可能收益有限。
+- **唯一改动**：`model.base_channels: 32 → 48`（配置 diff 另含 experiment 名与 out_dir；其余一致）。
+- **命令**：`python src/train.py --config configs/ablation_d_width48.json`；采样 `python src/sample.py --ckpt experiments/ablation_d_width48/ckpt_last.pt --seed 123 --n 64`。
+- **训练结果**：参数量 1,053,153 → 2,109,009（2.00×）；interval loss 0.3016（step25）→ 0.0259（step2500，最低 0.0256，下降 91.4%）；耗时 254.13 s（101.7 ms/step，1.50×）；峰值显存 999.2 MB（+330.5）；EMA-raw L2 差 1.9428；ckpt 重载通过。
+- **采样结果**：64 张耗时 14.26 s（14.26 ms/step，1.68×），峰显 153.7 MB；样本 mean −0.6763 / std 0.5573；determinism=true。配对图：`experiments/ablation_d_width48/compare_width32_vs_width48.png`。
+- **观察（先现象后结论）**：最终 loss 小幅下降（0.0277→0.0259，−6.5%）；配对网格上 width48 多数笔画更完整、明显噪声块偏少；但单 seed/单次采样，不能统计外推；仍存在噪点样本。成本参数 2×、训练 1.5×、采样 1.68×。
+- **失败或异常**：D 训练本身无失败；对照图首次生成时右侧标签超出画布，已给标签加自动缩小后重生成。
+- **卡片**：`experiments/ablation_d_width48/experiment_card.md`。
+- **可迁移方法**：容量旋钮也是单变量；同时记录 params/time/memory/paired samples；loss 降幅小不代表样本无差异，看 paired samples 而不是只看 loss；小预算需多 seed 才能下统计结论。
+- **下一步**：Ablation A（linear → cosine schedule）。
