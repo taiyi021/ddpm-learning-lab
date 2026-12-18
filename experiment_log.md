@@ -18,3 +18,9 @@
 - Baseline 方案（待确认）：T=1000、linear β 1e-4→0.02、ε 预测、EMA 0.995、UNet 宽度 32、batch 128、lr 2e-4、2500 steps、seed 42。
 - 评估协议：loss 只在同预测目标下比较；ε 与 x0 之间重点比较固定 checkpoint 采样网格；EMA on/off 用同一 checkpoint 的 EMA 权重 vs raw 权重采样。
 - PDF 方案：复用 Pandoc 3.8 + HTML/CSS + Paged.js + Edge；图用 SVG 或 ≥200 dpi PNG；PyMuPDF 校验页数、书签、链接与溢出。
+
+## 2026-12-18 · 仓库初始化与推送
+
+- `taiyi021/ddpm-learning-lab` 已由用户创建为空仓库（默认分支 `main`，初始为空）。
+- 本机 GCM 无登录账号，且 GitHub 连接器只读（创建/写文件均 403）。通过 `git credential-manager github login --browser --username taiyi021` 完成浏览器授权，账号 `taiyi021`。
+- 推送结果：`main` 与 `exp/ddpm-learning` 均指向 `9d676b9616411a3887c0311459862b8bf28a870f`；已设置 upstream tracking。

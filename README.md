@@ -2,8 +2,8 @@
 
 > 通过一个可复现的小实验，同时训练三件事：**能审阅和验证 AI 写的代码**、**会做单变量 ablation 并解释结果**、**沉淀可迁移的 DDPM 实验方法**，最终给出一份可打印的学习报告 PDF。
 
-- 计划仓库地址：<https://github.com/taiyi021/ddpm-learning-lab>（远端尚未创建，见下方“状态”）
-- 目标分支：`exp/ddpm-learning`（从 `main` 切出；**不直接 push main**）
+- 仓库地址：<https://github.com/taiyi021/ddpm-learning-lab>
+- 工作分支：`exp/ddpm-learning`（从 `main` 切出；不直接 push main）
 - 最终报告：`report/ddpm_learning_report.pdf`
 
 ## 当前状态（Phase 0 完成，Phase 1 待确认）
@@ -16,7 +16,7 @@
 - [ ] Phase 5：生成 PDF 模板并填入真实结果
 - [ ] Phase 6：PDF 排版审阅与修复
 
-> 远端创建被 GitHub 连接器只读权限拒绝（403 Resource not accessible by integration）；本机 `git push` 也尚无可用凭据。本地仓库已初始化并建好 `main` 与 `exp/ddpm-learning`，待远端空仓库和推送凭据就绪后再添加 remote 并推送。
+> 远端仓库已创建，`main` 与 `exp/ddpm-learning` 已推送并追踪 `origin`；初始化提交 `9d676b9`（本地与远端一致）。GitHub 连接器仅只读，推送通过本机 Git Credential Manager（账号 `taiyi021`）。
 
 ## 计划中的实验矩阵
 
