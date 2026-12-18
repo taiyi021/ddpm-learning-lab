@@ -6,15 +6,17 @@
 - 工作分支：`exp/ddpm-learning`（从 `main` 切出；不直接 push main）
 - 最终报告：`report/ddpm_learning_report.pdf`
 
-## 当前状态（Phase 0 完成，Phase 1 待确认）
+## 当前状态（Phase 1 完成，Phase 2 待确认）
 
 - [x] Phase 0：环境、设备、已有数据、PDF 工具链、仓库状态只读检查
-- [ ] Phase 1：最小可运行 baseline（单 batch 过拟合 / 形状测试）
+- [x] Phase 1：最小可运行 baseline（单 batch 过拟合 / 形状测试）
 - [ ] Phase 2：baseline 小预算训练
 - [ ] Phase 3：采样与固定种子的 sample grid
 - [ ] Phase 4：逐项 ablation（每项单独 commit）
 - [ ] Phase 5：生成 PDF 模板并填入真实结果
 - [ ] Phase 6：PDF 排版审阅与修复
+
+> Phase 1 结果：`T=1000` linear schedule，$\bar\alpha_T\approx4.04\times10^{-5}$；SmallUNet base=32 共 1,053,153 参数；单 batch（128 张）200 步 overfit，interval loss 0.3849 → 0.0550（下降 85.7%），耗时 10.0 s，峰值显存 664.6 MB（RTX 3060 Laptop）。详见 `experiments/phase1_smoke/`。
 
 > 远端仓库已创建，`main` 与 `exp/ddpm-learning` 已推送并追踪 `origin`；初始化提交 `9d676b9`（本地与远端一致）。GitHub 连接器仅只读，推送通过本机 Git Credential Manager（账号 `taiyi021`）。
 
@@ -54,4 +56,9 @@ ddpm-learning-lab/
 
 ## 复现命令
 
-Phase 1 起逐步补全；当前只有环境与计划，没有任何训练代码。
+```bash
+cd ddpm-learning-lab
+PYTHON="D:/conda_envs/pytorch/python.exe" bash scripts/run_phase1.sh
+```
+
+Phase 1 产物：`experiments/phase1_smoke/loss.csv`、`experiments/phase1_smoke/summary.json`、`experiments/phase1_smoke/command.txt`。
