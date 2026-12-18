@@ -44,3 +44,16 @@
 - **失败实验记录**：无训练失败；仅一次前向调用 bug 已在上方记录并修复。
 - **可迁移方法**：先跑“形状 + 边界时间步 + 闭式数值检查 + 单 batch overfit”四道门槛，把环境/调用错误与模型/优化错误分开；单 batch overfit 只证明链路和可优化性，不证明泛化/生成质量。
 - **下一步**：等待用户确认 Phase 2 计划后再写正式 baseline 训练循环（EMA、checkpoint、loss 曲线）。
+
+## 2026-12-19 · Phase 2 · Baseline 小预算训练（linear β + ε + EMA）
+
+- **目标**：在 MNIST 全训练集上跑 2500 步 baseline；加入 EMA、checkpoint 与 loss 记录；验证 checkpoint 可重新加载并前向。
+- **对应公式 / 假设**：保持 Phase 1 的前向闭式与 $L_{\mathrm{simple}}$；EMA 为 $\theta_{\mathrm{ema}}^{(k+1)}=0.995\,\theta_{\mathrm{ema}}^{(k)}+0.005\,\theta^{(k+1)}$；baseline 目标噪声 $\epsilon\sim\mathcal N(0,I)$、时间 $t\sim\mathrm{Uniform}\{1,\dots,1000\}$。
+- **新增文件**：`src/ema.py`（`ModelEMA`）、`src/train.py`（正式训练/EMA/checkpoint/摘要）、`configs/baseline_linear_eps_ema.json`、`tests/test_ema.py`、`scripts/run_phase2.sh`、`scripts/make_loss_curve.py`；产物 `experiments/baseline_linear_eps_ema/{loss.csv,summary.json,command.txt,loss_curve.svg}` 与 6 个 checkpoint（step 500/1000/1500/2000/2500、last；约 8.2 MB/个，`.gitignore` 排除）。
+- **配置**：seed=42；T=1000；linear β 1e-4→0.02；ε 预测；SmallUNet base=32（1,053,153 参数）；batch=128；lr=2e-4；wd=1e-4；clip=1.0；EMA decay=0.995；steps=2500；log_every=25；ckpt_every=500。
+- **命令**：`PYTHON="D:/conda_envs/pytorch/python.exe" bash scripts/run_phase2.sh`
+- **单测**：`test_ema` 通过：decay=0.995 下常量权重不漂移；单步更新严格等于 $0.995w_{\mathrm{old}}+0.005w_{\mathrm{new}}$；2000 次更新后与常量模型最大差 $5.46\times10^{-5}$。
+- **结果（实测）**：interval loss 0.3833（step25）→ 0.1252（50）→ 0.0957（75）→ 0.0807（100）→ 0.0710（125）→ … → 0.0277（2500，最低 0.0274）；下降 92.8%。训练耗时 169.80 s（67.9 ms/step），峰值显存 668.7 MB；EMA 更新 2500 次，EMA 与 raw 权重 L2 差异 1.753；最终 checkpoint 重载并做 t=0/500/999 前向通过。训练总耗时（不含 EMA 单测）约 2.8 分钟，与预估 3–4 分钟一致。
+- **失败实验记录**：无失败。
+- **可迁移方法**：训练过程固定数据/种子/日志间隔，checkpoint 以“模型+EMA+配置+更新数”整体保存；保存后用独立模型结构重载并做边界前向检查；摘要中记录 EMA 与 raw 的 L2 差异作为后续采样对照的前置信息。
+- **下一步**：基于 `ckpt_last.pt`（step 2500）实现 DDPM 祖先采样（Phase 3），固定噪声种子输出 8×8 sample grid，并记录采样耗时；ablation 留到 Phase 4。

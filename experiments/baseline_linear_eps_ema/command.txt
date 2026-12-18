@@ -1,0 +1,2 @@
+PYTHON="D:/conda_envs/pytorch/python.exe" bash scripts/run_phase2.sh
+python src/train.py --config configs/baseline_linear_eps_ema.json

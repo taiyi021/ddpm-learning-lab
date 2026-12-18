@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 380" width="760" height="380">
+<rect width="760" height="380" fill="#ffffff"/>
+<text x="64" y="27" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="17" font-weight="600" fill="#1f2a28">Baseline 训练 loss 曲线（linear β，ε 预测，EMA 0.995）</text>
+<line x1="64" y1="310.0" x2="730" y2="310.0" stroke="#e1e9e6" stroke-width="1.2"/>
+<text x="55" y="314.0" text-anchor="end" font-family="Times New Roman, serif" font-size="12.5" fill="#54645f">0.00</text>
+<line x1="64" y1="277.2" x2="730" y2="277.2" stroke="#e1e9e6" stroke-width="1"/>
+<text x="55" y="281.2" text-anchor="end" font-family="Times New Roman, serif" font-size="12.5" fill="#54645f">0.05</text>
+<line x1="64" y1="244.5" x2="730" y2="244.5" stroke="#e1e9e6" stroke-width="1"/>
+<text x="55" y="248.5" text-anchor="end" font-family="Times New Roman, serif" font-size="12.5" fill="#54645f">0.10</text>
+<line x1="64" y1="211.8" x2="730" y2="211.8" stroke="#e1e9e6" stroke-width="1"/>
+<text x="55" y="215.8" text-anchor="end" font-family="Times New Roman, serif" font-size="12.5" fill="#54645f">0.15</text>
+<line x1="64" y1="179.0" x2="730" y2="179.0" stroke="#e1e9e6" stroke-width="1"/>
+<text x="55" y="183.0" text-anchor="end" font-family="Times New Roman, serif" font-size="12.5" fill="#54645f">0.20</text>
+<line x1="64" y1="146.2" x2="730" y2="146.2" stroke="#e1e9e6" stroke-width="1"/>
+<text x="55" y="150.2" text-anchor="end" font-family="Times New Roman, serif" font-size="12.5" fill="#54645f">0.25</text>
+<line x1="64" y1="113.5" x2="730" y2="113.5" stroke="#e1e9e6" stroke-width="1"/>
+<text x="55" y="117.5" text-anchor="end" font-family="Times New Roman, serif" font-size="12.5" fill="#54645f">0.30</text>
+<line x1="64" y1="80.8" x2="730" y2="80.8" stroke="#e1e9e6" stroke-width="1"/>
+<text x="55" y="84.8" text-anchor="end" font-family="Times New Roman, serif" font-size="12.5" fill="#54645f">0.35</text>
+<line x1="64" y1="48.0" x2="730" y2="48.0" stroke="#e1e9e6" stroke-width="1"/>
+<text x="55" y="52.0" text-anchor="end" font-family="Times New Roman, serif" font-size="12.5" fill="#54645f">0.40</text>
+<line x1="64.0" y1="310" x2="64.0" y2="315" stroke="#1f2a28" stroke-width="1"/>
+<text x="64.0" y="330" text-anchor="middle" font-family="Times New Roman, serif" font-size="12.5" fill="#54645f">0</text>
+<line x1="197.2" y1="310" x2="197.2" y2="315" stroke="#1f2a28" stroke-width="1"/>
+<text x="197.2" y="330" text-anchor="middle" font-family="Times New Roman, serif" font-size="12.5" fill="#54645f">500</text>
+<line x1="330.4" y1="310" x2="330.4" y2="315" stroke="#1f2a28" stroke-width="1"/>
+<text x="330.4" y="330" text-anchor="middle" font-family="Times New Roman, serif" font-size="12.5" fill="#54645f">1000</text>
+<line x1="463.6" y1="310" x2="463.6" y2="315" stroke="#1f2a28" stroke-width="1"/>
+<text x="463.6" y="330" text-anchor="middle" font-family="Times New Roman, serif" font-size="12.5" fill="#54645f">1500</text>
+<line x1="596.8" y1="310" x2="596.8" y2="315" stroke="#1f2a28" stroke-width="1"/>
+<text x="596.8" y="330" text-anchor="middle" font-family="Times New Roman, serif" font-size="12.5" fill="#54645f">2000</text>
+<line x1="730.0" y1="310" x2="730.0" y2="315" stroke="#1f2a28" stroke-width="1"/>
+<text x="730.0" y="330" text-anchor="middle" font-family="Times New Roman, serif" font-size="12.5" fill="#54645f">2500</text>
+<line x1="64" y1="310" x2="730" y2="310" stroke="#1f2a28" stroke-width="1.3"/>
+<text x="397.0" y="356" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="13.5" fill="#1f2a28">训练步数 step</text>
+<text x="18" y="179.0" text-anchor="middle" transform="rotate(-90 18 179.0)" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="13.5" fill="#1f2a28">区间平均 loss（噪声 MSE）</text>
+<path d="M 70.7,58.9 L 77.3,228.0 L 84.0,247.3 L 90.6,257.2 L 97.3,263.5 L 104.0,266.8 L 110.6,271.8 L 117.3,274.0 L 123.9,275.9 L 130.6,276.3 L 137.3,276.3 L 143.9,277.7 L 150.6,279.7 L 157.2,280.6 L 163.9,281.9 L 170.6,282.3 L 177.2,281.3 L 183.9,281.8 L 190.5,282.8 L 197.2,283.7 L 203.9,283.3 L 210.5,284.5 L 217.2,284.3 L 223.8,285.5 L 230.5,286.2 L 237.2,284.7 L 243.8,285.4 L 250.5,287.3 L 257.1,285.0 L 263.8,286.6 L 270.5,286.1 L 277.1,287.3 L 283.8,286.7 L 290.4,286.4 L 297.1,286.5 L 303.8,288.6 L 310.4,288.0 L 317.1,287.2 L 323.7,288.7 L 330.4,288.3 L 337.1,287.2 L 343.7,289.2 L 350.4,288.2 L 357.0,289.5 L 363.7,288.5 L 370.4,288.5 L 377.0,288.8 L 383.7,289.3 L 390.3,288.9 L 397.0,288.8 L 403.7,289.5 L 410.3,289.5 L 417.0,290.0 L 423.6,289.2 L 430.3,289.7 L 437.0,289.4 L 443.6,289.3 L 450.3,290.1 L 456.9,289.6 L 463.6,290.7 L 470.3,290.6 L 476.9,291.1 L 483.6,290.4 L 490.2,290.5 L 496.9,288.6 L 503.6,291.2 L 510.2,290.1 L 516.9,290.4 L 523.5,289.9 L 530.2,290.7 L 536.9,290.3 L 543.5,290.0 L 550.2,290.0 L 556.8,291.1 L 563.5,290.5 L 570.2,290.6 L 576.8,290.7 L 583.5,291.2 L 590.1,290.1 L 596.8,290.5 L 603.5,291.5 L 610.1,291.6 L 616.8,291.7 L 623.4,291.2 L 630.1,291.9 L 636.8,290.3 L 643.4,290.4 L 650.1,291.2 L 656.7,292.0 L 663.4,291.3 L 670.1,291.0 L 676.7,291.7 L 683.4,291.4 L 690.0,291.2 L 696.7,291.7 L 703.4,290.8 L 710.0,292.0 L 716.7,290.9 L 723.3,291.5 L 730.0,291.9 L 730.0,310 L 70.7,310 Z" fill="#2f6f65" opacity="0.08"/>
+<path d="M 70.7,58.9 L 77.3,228.0 L 84.0,247.3 L 90.6,257.2 L 97.3,263.5 L 104.0,266.8 L 110.6,271.8 L 117.3,274.0 L 123.9,275.9 L 130.6,276.3 L 137.3,276.3 L 143.9,277.7 L 150.6,279.7 L 157.2,280.6 L 163.9,281.9 L 170.6,282.3 L 177.2,281.3 L 183.9,281.8 L 190.5,282.8 L 197.2,283.7 L 203.9,283.3 L 210.5,284.5 L 217.2,284.3 L 223.8,285.5 L 230.5,286.2 L 237.2,284.7 L 243.8,285.4 L 250.5,287.3 L 257.1,285.0 L 263.8,286.6 L 270.5,286.1 L 277.1,287.3 L 283.8,286.7 L 290.4,286.4 L 297.1,286.5 L 303.8,288.6 L 310.4,288.0 L 317.1,287.2 L 323.7,288.7 L 330.4,288.3 L 337.1,287.2 L 343.7,289.2 L 350.4,288.2 L 357.0,289.5 L 363.7,288.5 L 370.4,288.5 L 377.0,288.8 L 383.7,289.3 L 390.3,288.9 L 397.0,288.8 L 403.7,289.5 L 410.3,289.5 L 417.0,290.0 L 423.6,289.2 L 430.3,289.7 L 437.0,289.4 L 443.6,289.3 L 450.3,290.1 L 456.9,289.6 L 463.6,290.7 L 470.3,290.6 L 476.9,291.1 L 483.6,290.4 L 490.2,290.5 L 496.9,288.6 L 503.6,291.2 L 510.2,290.1 L 516.9,290.4 L 523.5,289.9 L 530.2,290.7 L 536.9,290.3 L 543.5,290.0 L 550.2,290.0 L 556.8,291.1 L 563.5,290.5 L 570.2,290.6 L 576.8,290.7 L 583.5,291.2 L 590.1,290.1 L 596.8,290.5 L 603.5,291.5 L 610.1,291.6 L 616.8,291.7 L 623.4,291.2 L 630.1,291.9 L 636.8,290.3 L 643.4,290.4 L 650.1,291.2 L 656.7,292.0 L 663.4,291.3 L 670.1,291.0 L 676.7,291.7 L 683.4,291.4 L 690.0,291.2 L 696.7,291.7 L 703.4,290.8 L 710.0,292.0 L 716.7,290.9 L 723.3,291.5 L 730.0,291.9" fill="none" stroke="#2f6f65" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="70.7" cy="58.9" r="4.2" fill="#b5793f" stroke="#fff" stroke-width="1.3"/>
+<circle cx="730.0" cy="291.9" r="4.2" fill="#2f6f65" stroke="#fff" stroke-width="1.3"/>
+<text x="80.7" y="48.9" font-family="Microsoft YaHei, sans-serif" font-size="12.5" fill="#7a5322">step 25：0.3833</text>
+<text x="722.0" y="269.9" text-anchor="end" font-family="Microsoft YaHei, sans-serif" font-size="12.5" fill="#2f6f65" font-weight="600">step 2500：0.0277</text>
+<line x1="64.0" y1="291.9" x2="730.0" y2="291.9" stroke="#2f6f65" stroke-width="1" stroke-dasharray="4 4" opacity="0.6"/>
+</svg>
