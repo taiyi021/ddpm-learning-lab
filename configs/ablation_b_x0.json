@@ -1,0 +1,25 @@
+{
+  "experiment": "ablation_b_x0",
+  "dataset": "MNIST",
+  "data_root": "D:/迅雷下载/2026-12-14-00-42-00/ddpm_handbook/data",
+  "seed": 42,
+  "T": 1000,
+  "beta_schedule": "linear",
+  "beta_start": 0.0001,
+  "beta_end": 0.02,
+  "prediction_type": "x0",
+  "model": {
+    "base_channels": 32,
+    "time_emb_dim": 128,
+    "groups": 8
+  },
+  "batch_size": 128,
+  "lr": 0.0002,
+  "weight_decay": 0.0001,
+  "grad_clip_norm": 1.0,
+  "ema_decay": 0.995,
+  "steps": 2500,
+  "log_every": 25,
+  "ckpt_every": 500,
+  "out_dir": "experiments/ablation_b_x0"
+}

@@ -37,8 +37,8 @@ class GaussianDiffusion:
                  prediction_type="epsilon", device="cpu", cosine_s=0.008):
         if beta_schedule not in ("linear", "cosine"):
             raise NotImplementedError(f"unknown beta_schedule: {beta_schedule}")
-        if prediction_type != "epsilon":
-            raise NotImplementedError("Phase 1-3 only implements epsilon prediction")
+        if prediction_type not in ("epsilon", "x0"):
+            raise NotImplementedError(f"unknown prediction_type: {prediction_type}")
 
         self.T = int(T)
         self.beta_schedule = beta_schedule
@@ -71,7 +71,12 @@ class GaussianDiffusion:
         return sqrt_alpha_bar * x0 + sqrt_one_minus * noise
 
     def training_loss(self, model, x0, t_idx=None, noise=None):
-        """L_simple = E || eps - eps_theta(x_t, t) ||^2 (mean over all entries)."""
+        """Simple MSE objective.
+
+        prediction_type == "epsilon": E || eps - eps_theta(x_t, t) ||^2
+        prediction_type == "x0":      E || x0  - x0_theta(x_t, t)  ||^2
+        Note: the two loss magnitudes are NOT directly comparable across targets.
+        """
         B = x0.shape[0]
         if t_idx is None:
             t_idx = torch.randint(0, self.T, (B,), device=x0.device, dtype=torch.long)
@@ -79,4 +84,5 @@ class GaussianDiffusion:
             noise = torch.randn_like(x0)
         xt = self.q_sample(x0, t_idx, noise)
         pred = model(xt, t_idx)
-        return F.mse_loss(pred, noise)
+        target = noise if self.prediction_type == "epsilon" else x0
+        return F.mse_loss(pred, target)

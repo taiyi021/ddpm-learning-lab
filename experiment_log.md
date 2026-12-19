@@ -102,3 +102,15 @@
 - **采样结果（统一裁剪协议，seed=123，n=64）**：9.282 s（9.28 ms/step）；$\hat x_0$ 裁剪比例 0.1450；mean/std −0.6096/0.5532；determinism=true。配对图明显比 linear baseline 干净、噪声块更少。
 - **卡片**：`experiments/ablation_a_cosine/experiment_card.md`；曲线/对照图在 `experiments/ablation_a_cosine/`。
 - **下一步**：Ablation B（预测目标 ε → x0）。
+
+## 2026-12-19 · Ablation B · 预测目标 epsilon → x0
+
+- **唯一改动**：`prediction_type: epsilon → x0`；`training_loss` 支持两种目标（x0 目标 $\|x_0-\hat x_0(x_t,t)\|^2$）；采样器已支持 x0 预测并每步裁剪 $\hat x_0\in[-1,1]$ 后用 x0 形式后验均值；其余与 baseline 一致（seed=42、T=1000 linear β、base=32、1,053,153 参数、batch=128、lr=2e-4、EMA 0.995、2500 steps）。
+- **代码/配置**：`src/diffusion.py` 允许并实现 x0 目标；`configs/ablation_b_x0.json`；新增 `tests/test_x0_objective.py`。
+- **单测**：`test_x0_objective` 通过——零模型下 x0 目标 loss=0.332907=mean(x0²)，ε 目标 loss=0.977148=mean(ε²)，梯度有限；配置 diff 仅 experiment/prediction_type/out_dir。
+- **训练结果**：x0 interval loss 0.3053(step25)→0.1521(step2500，min 0.1447，平台)；耗时 173.83 s（69.5 ms/step）；峰值显存 668.7 MB；EMA-raw L2 差 1.319；ckpt 重载通过。**x0 loss 数值不可与 ε loss (0.0277) 横比**（目标与时间权重不同）。
+- **采样结果（统一裁剪协议，seed=123，n=64）**：9.83 s（9.83 ms/step）；$\hat x_0$ 裁剪比例 0.2991；样本 mean/std −0.7508/0.5987（参考 MNIST −0.7387/0.6162）；determinism=true，maxdiff=0.0。配对图显示 x0 网格几乎所有格子是清晰数字、噪声块显著少于 ε baseline。
+- **观察（克制）**：在本小预算设置下 x0 预测样本明显更好且稳定，裁剪比例较高说明裁剪是必要稳定措施；合理猜测是 x0 目标在低噪声时刻权重更大、更直接约束重建，但未单独验证；单 seed 单 checkpoint，不外推为普遍结论。
+- **失败/异常**：无训练失败；x0 数值稳定性通过 `clip_denoised` 处理并记录裁剪比例。
+- **卡片**：`experiments/ablation_b_x0/experiment_card.md`；曲线/对照图在 `experiments/ablation_b_x0/`。
+- **下一步**：汇总实验结果表与对比图，生成最终 PDF 报告（Phase 5/6）。
