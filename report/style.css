@@ -1,4 +1,4 @@
-/* DDPM 数学推导自学讲义 · A4 打印样式（Paged.js） */
+/* DDPM 可复现学习实验报告 · A4 打印样式（Paged.js） */
 @page {
   size: A4;
   margin: 22mm 22mm 20mm 22mm;
@@ -11,7 +11,7 @@
     padding-bottom: 2.5mm;
   }
   @top-right {
-    content: "DDPM 数学推导自学讲义";
+    content: "DDPM 可复现学习实验报告";
     font-family: "Noto Sans SC", "Microsoft YaHei", sans-serif;
     font-size: 8.2pt;
     color: #748581;
@@ -153,7 +153,7 @@ code {
     padding-bottom: 2.5mm;
   }
   @top-right {
-    content: "DDPM 数学推导自学讲义";
+    content: "DDPM 可复现学习实验报告";
     font-family: "Noto Sans SC", "Microsoft YaHei", sans-serif;
     font-size: 8.2pt;
     color: #748581;
@@ -556,6 +556,8 @@ hr { border: none; border-top: 0.5pt solid #c9d5d2; margin: 4mm 0; }
 .keypoints li { margin: 0.3mm 0; }
 
 .expcard {
+  break-inside: avoid;
+  page-break-inside: avoid;
   border: 0.6pt solid #b9cbc6;
   border-radius: 1.8mm;
   background: #fbfdfc;

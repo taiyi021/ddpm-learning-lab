@@ -67,6 +67,25 @@ print("pages with blocks outside page:", sorted(set(overflow_pages)))
 if overflow_pages:
     issues.append(f"text blocks outside page: {sorted(set(overflow_pages))}")
 
+# content-box check (22mm margins): text and images must not exceed left/right content bounds
+margin = 62.36
+right_edge = 595.3 - margin
+content_overflow = []
+for i, page in enumerate(doc):
+    for b in page.get_text("blocks"):
+        if b[2] > right_edge + 1.5 or b[0] < margin - 1.5:
+            content_overflow.append(i + 1)
+            break
+    else:
+        for info in page.get_image_info():
+            bb = info["bbox"]
+            if bb[2] > right_edge + 1.5 or bb[0] < margin - 1.5:
+                content_overflow.append(i + 1)
+                break
+print("pages exceeding content box:", sorted(set(content_overflow)))
+if content_overflow:
+    issues.append(f"content outside margins: {sorted(set(content_overflow))}")
+
 links_total = sum(len(p.get_links()) for p in doc)
 print("total links:", links_total)
 if links_total < 20:

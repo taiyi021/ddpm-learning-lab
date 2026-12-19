@@ -4,35 +4,37 @@
 
 - 仓库地址：<https://github.com/taiyi021/ddpm-learning-lab>
 - 工作分支：`exp/ddpm-learning`（从 `main` 切出；不直接 push main）
-- 最终报告：`report/ddpm_learning_report.pdf`
+- 最终报告：`report/ddpm_learning_report.pdf`（31 页，38 条书签，42 个内部链接）
 
-## 当前状态（Phase 2 完成，Phase 3 待确认）
+## 当前状态：Phase 0–6 全部完成
 
 - [x] Phase 0：环境、设备、已有数据、PDF 工具链、仓库状态只读检查
 - [x] Phase 1：最小可运行 baseline（单 batch 过拟合 / 形状测试）
 - [x] Phase 2：baseline 小预算训练（2500 steps，EMA，checkpoint，loss 曲线）
-- [ ] Phase 3：采样与固定种子的 sample grid
-- [ ] Phase 4：逐项 ablation（每项单独 commit）
-- [ ] Phase 5：生成 PDF 模板并填入真实结果
-- [ ] Phase 6：PDF 排版审阅与修复
+- [x] Phase 3：固定种子的 DDPM 祖先采样与 8×8 sample grid
+- [x] Phase 4：4 组单变量 ablation（A cosine / B x0 / C EMA / D width 48），每项单独 commit
+- [x] Phase 5：生成 PDF 并填入全部真实结果、图与实验卡片
+- [x] Phase 6：PDF 校验（页数/书签/链接/越界/乱码/样张复查）与修复
 
-> Phase 2 结果（`experiments/baseline_linear_eps_ema/`）：2500 步、batch=128、lr=2e-4、EMA decay=0.995；interval loss 0.3833 → 0.0277（下降 92.8%，最低 0.0274）；训练耗时 169.8 s（67.9 ms/step），峰值显存 668.7 MB；EMA 更新 2500 次，EMA 与 raw 参数 L2 差异 1.753；最终 checkpoint 重载与边界时间步前向检查通过。checkpoint 文件约 8.2 MB/个（共 6 个），已被 `.gitignore` 排除；曲线与日志已入库。
+## 实验结果总览
 
-![baseline loss curve](experiments/baseline_linear_eps_ema/loss_curve.svg)
+统一控制：MNIST 28×28 灰度 `[-1,1]`、seed=42、T=1000、batch=128、lr=2e-4、AdamW（wd=1e-4，clip=1.0）、2500 steps；采样为 DDPM 祖先采样，固定噪声 seed=123、n=64、8×8 网格、每步裁剪 $\hat x_0\in[-1,1]$。
 
-> 远端仓库已创建，`main` 与 `exp/ddpm-learning` 已推送并追踪 `origin`；初始化提交 `9d676b9`（本地与远端一致）。GitHub 连接器仅只读，推送通过本机 Git Credential Manager（账号 `taiyi021`）。
+| 实验 | 唯一改动 | 参数 | 训练耗时 | 末值 loss（同目标内可比） | 采样耗时 | $\hat x_0$ 裁剪比例 |
+|---|---|---|---|---|---|---|
+| Baseline E0 | linear β，ε，EMA on，width 32 | 1,053,153 | 169.8 s | 0.0277（噪声 MSE） | 9.21 s | 0.2012 |
+| Ablation A | β schedule → cosine（s=0.008，β≤0.999） | 1,053,153 | 172.6 s | 0.0467（噪声 MSE） | 9.28 s | 0.1450 |
+| Ablation B | 预测目标 ε → x0 | 1,053,153 | 173.8 s | 0.1521（x0 MSE，**不可**与 ε 横比） | 9.83 s | 0.2991 |
+| Ablation C | EMA on → off（同一 baseline ckpt，raw 权重采样） | 1,053,153 | —（不重训） | — | 9.28 s | 0.3089 |
+| Ablation D | width 32 → 48 | 2,109,009 | 254.1 s | 0.0259（噪声 MSE） | 15.13 s | 0.2064 |
 
-## 计划中的实验矩阵
+主要观察（详见报告与各 `experiment_card.md`）：
 
-统一控制：MNIST 28×28 灰度、seed=42、T=1000、batch=128、lr=2e-4、AdamW、2500 steps；固定 checkpoint 用 DDPM 祖先采样 64 张（固定噪声种子）。
-
-| 实验 | 唯一改动 | 预测目标 | EMA | UNet 宽度 |
-|---|---|---|---|---|
-| Baseline（E0） | linear schedule（β: 1e-4→0.02） | ε | on（0.995） | 32 |
-| Ablation A | linear → cosine（s=0.008，β≤0.999） | ε | on | 32 |
-| Ablation B | 预测目标 ε → x0 | x0（注意裁剪与数值稳定） | on | 32 |
-| Ablation C | EMA on → off（同一 baseline checkpoint，raw vs EMA 权重采样） | ε | off（对照） | 32 |
-| 可选 D | 宽度 32 → 48 | ε | on | 48 |
+- **A（cosine）**：配对采样明显更干净、裁剪比例更低；但训练 loss 数值高于 linear，因不同 schedule 的 ε-MSE 隐含时间权重不同，不能直接横比。
+- **B（x0）**：配对采样中几乎所有格子都是清晰数字；裁剪比例 0.2991 高于 ε 的 0.2012，说明 `clip_denoised` 是 x0 参数化可用的关键。
+- **C（EMA off）**：小预算（2500 步、decay=0.995 有效窗口约 200 步）下 raw 权重反而比 EMA 干净，EMA 仍带初始化滞后；结论限定在小预算，不外推。
+- **D（width 48）**：参数 2.00×、训练 1.50×、采样 1.64×，末值 loss 从 0.0277 降到 0.0259（边际收益小），配对样本局部更完整但不构成统计结论。
+- **失败/修复**：cosine 在无约束祖先采样下尾部方差放大发散 → 统一改为每步裁剪 $\hat x_0$ 的稳定协议后，全部对照重采；该修复本身就是一个可迁移方法点。
 
 ## 目录结构
 
@@ -40,12 +42,12 @@
 ddpm-learning-lab/
 ├── README.md
 ├── experiment_log.md       # 按阶段记录命令、结果、失败与修复
-├── configs/                # JSON 配置（baseline 与 ablation）
+├── configs/                # baseline + 4 个 ablation 的 JSON 配置（唯一差异可 diff）
 ├── src/                    # diffusion / model / ema / data / train / sample / utils
-├── tests/                  # schedule、形状、单 batch 过拟合测试
-├── experiments/            # 每次运行的日志、指标、采样图、实验卡片
-├── report/                 # ddpm_learning_report.pdf 与源文件
-└── scripts/                # 构建与运行脚本
+├── tests/                  # schedule / cosine / 形状 / x0 目标 / EMA / 单 batch 过拟合
+├── experiments/            # 每次运行的日志、指标、采样图、对照图、实验卡片
+├── report/                 # ddpm_learning_report.pdf 与全部源文件、构建/校验脚本
+└── scripts/                # 运行脚本、loss 曲线 / 对照图 / 汇总生成器
 ```
 
 ## 环境与数据（Phase 0 实测）
@@ -54,25 +56,41 @@ ddpm-learning-lab/
 - torch 2.8.0+cu128，torchvision 0.23.0+cu128，CUDA 可用
 - GPU：NVIDIA GeForce RTX 3060 Laptop，6 GB 显存
 - 数据：MNIST 原始 idx 文件已在 `D:\迅雷下载\2026-12-14-00-42-00\ddpm_handbook\data\MNIST\raw`（复用，不重复下载）
-- PDF 管线：Pandoc 3.8 + HTML/CSS + Paged.js + Edge headless（复用 `ddpm-math-selfstudy` 的构建思路）；无 XeLaTeX / Quarto / Typst
+- PDF 管线：Pandoc 3.8 + HTML/CSS + Paged.js + Edge headless（无 XeLaTeX / Quarto / Typst）；PyMuPDF 校验（`../.buildtools/pylibs`）
 
 ## 复现命令
 
 ```bash
 cd ddpm-learning-lab
-PYTHON="D:/conda_envs/pytorch/python.exe" bash scripts/run_phase1.sh
+export PY="D:/conda_envs/pytorch/python.exe"
 ```
-
-Phase 1 产物：`experiments/phase1_smoke/loss.csv`、`experiments/phase1_smoke/summary.json`、`experiments/phase1_smoke/command.txt`。
 
 ```bash
-# Phase 2：EMA 单测 + baseline 2500 步训练（约 3 分钟，RTX 3060 Laptop）
-PYTHON="D:/conda_envs/pytorch/python.exe" bash scripts/run_phase2.sh
+# Phase 1：schedule / 形状 / 单 batch overfit 三道门
+PYTHON="$PY" bash scripts/run_phase1.sh
 
-# 可选：由 loss.csv 重新生成 SVG 曲线
-"D:/conda_envs/pytorch/python.exe" scripts/make_loss_curve.py \
-  --csv experiments/baseline_linear_eps_ema/loss.csv \
-  --out experiments/baseline_linear_eps_ema/loss_curve.svg
+# Phase 2：EMA 单测 + baseline 2500 步训练（约 3 分钟）
+PYTHON="$PY" bash scripts/run_phase2.sh
+
+# Phase 3：baseline EMA 权重采样（seed=123，n=64）
+"$PY" src/sample.py --ckpt experiments/baseline_linear_eps_ema/ckpt_last.pt --seed 123 --n 64
+
+# Ablation A / B / D：仅配置文件不同，训练命令相同
+"$PY" src/train.py --config configs/ablation_a_cosine.json
+"$PY" src/train.py --config configs/ablation_b_x0.json
+"$PY" src/train.py --config configs/ablation_d_width48.json
+
+# Ablation C：同一 baseline checkpoint，用 raw 权重采样
+"$PY" src/sample.py --ckpt experiments/baseline_linear_eps_ema/ckpt_last.pt --seed 123 --n 64 \
+  --weights model --out-dir experiments/ablation_c_ema_off
+
+# 汇总与图表（正文数字由 results 汇总）
+"$PY" scripts/collect_results.py
+"$PY" scripts/make_loss_curve.py --csv experiments/baseline_linear_eps_ema/loss.csv \
+  --out experiments/baseline_linear_eps_ema/loss_curve.svg --title "…" --ylabel "区间平均 loss（噪声 MSE）"
+
+# 构建最终 PDF 报告并自动校验
+PYTHON="$PY" bash report/build_report.sh
 ```
 
-Phase 2 产物：`experiments/baseline_linear_eps_ema/{loss.csv,summary.json,command.txt,loss_curve.svg,ckpt_step0500..2500.pt,ckpt_last.pt}`。
+产物：`experiments/<exp>/{loss.csv,summary.json,sample_grid.png,compare_*.png,experiment_card.md}`；最终 `report/ddpm_learning_report.pdf`。

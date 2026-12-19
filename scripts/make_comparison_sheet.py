@@ -35,8 +35,8 @@ def main():
     H = top + label_h + cell + 28
     canvas = Image.new("RGB", (W, H), "white")
     draw = ImageDraw.Draw(canvas)
-    f_title = load_font(28)
-    f_label = load_font(21)
+    f_title = load_font(30)
+    f_label = load_font(23)
     ink = (30, 41, 39)
     teal = (47, 111, 101)
     amber = (138, 90, 28)
@@ -49,7 +49,7 @@ def main():
         (args.right_image, args.right_label, gap * 2 + cell, amber),
     ]:
         f = f_label
-        for sz in range(21, 13, -1):
+        for sz in range(23, 19, -1):
             cand = load_font(sz)
             if draw.textlength(label, font=cand) <= cell:
                 f = cand

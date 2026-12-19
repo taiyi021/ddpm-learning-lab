@@ -114,3 +114,23 @@
 - **失败/异常**：无训练失败；x0 数值稳定性通过 `clip_denoised` 处理并记录裁剪比例。
 - **卡片**：`experiments/ablation_b_x0/experiment_card.md`；曲线/对照图在 `experiments/ablation_b_x0/`。
 - **下一步**：汇总实验结果表与对比图，生成最终 PDF 报告（Phase 5/6）。
+
+## 2026-12-19 · Phase 5 · 报告源文件与 PDF 构建
+
+- **内容**：`report/report.md`（12 节结构：封面/目录/学习地图/数学回顾/实验方法/Baseline/A–D 四个 ablation/失败踩坑/Checklist/理解题与答案/复现与 commit/附录 A diff、B 超参、C 术语表）；全部数字来自各 `experiments/*/summary.json` 与 `sample_summary.json`，由 `scripts/collect_results.py` 汇总到 `report/results_summary.json` 后写入正文。
+- **样式**：复用 `ddpm-math-selfstudy` 的 A4 打印样式（22 mm 页边距、SimSun 10.6pt、Noto Sans SC 标题、四类提示框、页眉章节名、页脚「第 X 页 / 共 31 页」、目录页码、38 条 PDF 书签）；新增 `.expcard` 实验卡片框与 baseline/ablation/失败/结论配色。
+- **构建**：`report/build.py`（Pandoc → MathML HTML + 目录）→ `report/render_pdf.js`（Paged.js 分页 + Puppeteer 控制 Edge 打印）→ `report/verify_pdf.py`（PyMuPDF 校验与样张导出）。一键：`PYTHON=... bash report/build_report.sh`。
+- **过程中修复**：
+  - 封面 raw HTML 缩进 4 格被 Pandoc 当代码块 → 改为顶层块；
+  - 目录中部分条目缺页码 → CSS 用 flex 布局替代 float；
+  - 章节标题含公式导致锚点/书签错位 → 标题去公式，公式留正文；
+  - `build_report.sh` 在 Git Bash + Windows Python 下 `PYTHONPATH` 需用 `;` 分隔 → 修正；
+  - 图内文字偏小 → `make_loss_curve.py` 与 `make_comparison_sheet.py` 放大字号，批量重生成 4 张曲线与 4 张配对图；
+  - 实验卡片跨页断裂 → `.expcard { break-inside: avoid; }`。
+- **结果**：`report/ddpm_learning_report.pdf` 31 页 / 4.3 MB / 38 书签 / 42 链接。
+
+## 2026-12-19 · Phase 6 · PDF 校验与审阅
+
+- **自动校验**（`verify_pdf.py`）：页数 31；书签 38；内部链接 42；`U+FFFD` 乱码 0；空白页 0；超出页面或正文版心的文本块/图片 0；章节关键词（Baseline、Ablation A–D、失败实验、Checklist、理解检查、复现命令、附录 A–C）全部命中。
+- **目视检查**：渲染 20 余页样张，逐页核对封面、目录页码、数学公式编号与引用、loss 曲线、配对采样图 caption、实验卡片、答案页、附录代码块与表格；修复上述 Phase 5 记录的排版问题后复检通过。
+- **最终状态**：报告 PDF 与源文件入库，工作区干净，已推送 `exp/ddpm-learning`；`main` 保持初始脚手架不变。

@@ -1,48 +1,48 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 380" width="760" height="380">
 <rect width="760" height="380" fill="#ffffff"/>
-<text x="64" y="27" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="17" font-weight="600" fill="#1f2a28">Ablation A（cosine β）训练 loss 曲线（ε，EMA 0.995）</text>
+<text x="64" y="27" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="20" font-weight="600" fill="#1f2a28">Ablation A（cosine β）训练 loss 曲线（ε，EMA 0.995）</text>
 <line x1="64" y1="310.0" x2="730" y2="310.0" stroke="#e1e9e6" stroke-width="1.2"/>
-<text x="55" y="314.0" text-anchor="end" font-family="Times New Roman, serif" font-size="12.5" fill="#54645f">0.00</text>
+<text x="55" y="314.0" text-anchor="end" font-family="Times New Roman, serif" font-size="15" fill="#54645f">0.00</text>
 <line x1="64" y1="283.8" x2="730" y2="283.8" stroke="#e1e9e6" stroke-width="1"/>
-<text x="55" y="287.8" text-anchor="end" font-family="Times New Roman, serif" font-size="12.5" fill="#54645f">0.05</text>
+<text x="55" y="287.8" text-anchor="end" font-family="Times New Roman, serif" font-size="15" fill="#54645f">0.05</text>
 <line x1="64" y1="257.6" x2="730" y2="257.6" stroke="#e1e9e6" stroke-width="1"/>
-<text x="55" y="261.6" text-anchor="end" font-family="Times New Roman, serif" font-size="12.5" fill="#54645f">0.10</text>
+<text x="55" y="261.6" text-anchor="end" font-family="Times New Roman, serif" font-size="15" fill="#54645f">0.10</text>
 <line x1="64" y1="231.4" x2="730" y2="231.4" stroke="#e1e9e6" stroke-width="1"/>
-<text x="55" y="235.4" text-anchor="end" font-family="Times New Roman, serif" font-size="12.5" fill="#54645f">0.15</text>
+<text x="55" y="235.4" text-anchor="end" font-family="Times New Roman, serif" font-size="15" fill="#54645f">0.15</text>
 <line x1="64" y1="205.2" x2="730" y2="205.2" stroke="#e1e9e6" stroke-width="1"/>
-<text x="55" y="209.2" text-anchor="end" font-family="Times New Roman, serif" font-size="12.5" fill="#54645f">0.20</text>
+<text x="55" y="209.2" text-anchor="end" font-family="Times New Roman, serif" font-size="15" fill="#54645f">0.20</text>
 <line x1="64" y1="179.0" x2="730" y2="179.0" stroke="#e1e9e6" stroke-width="1"/>
-<text x="55" y="183.0" text-anchor="end" font-family="Times New Roman, serif" font-size="12.5" fill="#54645f">0.25</text>
+<text x="55" y="183.0" text-anchor="end" font-family="Times New Roman, serif" font-size="15" fill="#54645f">0.25</text>
 <line x1="64" y1="152.8" x2="730" y2="152.8" stroke="#e1e9e6" stroke-width="1"/>
-<text x="55" y="156.8" text-anchor="end" font-family="Times New Roman, serif" font-size="12.5" fill="#54645f">0.30</text>
+<text x="55" y="156.8" text-anchor="end" font-family="Times New Roman, serif" font-size="15" fill="#54645f">0.30</text>
 <line x1="64" y1="126.6" x2="730" y2="126.6" stroke="#e1e9e6" stroke-width="1"/>
-<text x="55" y="130.6" text-anchor="end" font-family="Times New Roman, serif" font-size="12.5" fill="#54645f">0.35</text>
+<text x="55" y="130.6" text-anchor="end" font-family="Times New Roman, serif" font-size="15" fill="#54645f">0.35</text>
 <line x1="64" y1="100.4" x2="730" y2="100.4" stroke="#e1e9e6" stroke-width="1"/>
-<text x="55" y="104.4" text-anchor="end" font-family="Times New Roman, serif" font-size="12.5" fill="#54645f">0.40</text>
+<text x="55" y="104.4" text-anchor="end" font-family="Times New Roman, serif" font-size="15" fill="#54645f">0.40</text>
 <line x1="64" y1="74.2" x2="730" y2="74.2" stroke="#e1e9e6" stroke-width="1"/>
-<text x="55" y="78.2" text-anchor="end" font-family="Times New Roman, serif" font-size="12.5" fill="#54645f">0.45</text>
+<text x="55" y="78.2" text-anchor="end" font-family="Times New Roman, serif" font-size="15" fill="#54645f">0.45</text>
 <line x1="64" y1="48.0" x2="730" y2="48.0" stroke="#e1e9e6" stroke-width="1"/>
-<text x="55" y="52.0" text-anchor="end" font-family="Times New Roman, serif" font-size="12.5" fill="#54645f">0.50</text>
+<text x="55" y="52.0" text-anchor="end" font-family="Times New Roman, serif" font-size="15" fill="#54645f">0.50</text>
 <line x1="64.0" y1="310" x2="64.0" y2="315" stroke="#1f2a28" stroke-width="1"/>
-<text x="64.0" y="330" text-anchor="middle" font-family="Times New Roman, serif" font-size="12.5" fill="#54645f">0</text>
+<text x="64.0" y="330" text-anchor="middle" font-family="Times New Roman, serif" font-size="15" fill="#54645f">0</text>
 <line x1="197.2" y1="310" x2="197.2" y2="315" stroke="#1f2a28" stroke-width="1"/>
-<text x="197.2" y="330" text-anchor="middle" font-family="Times New Roman, serif" font-size="12.5" fill="#54645f">500</text>
+<text x="197.2" y="330" text-anchor="middle" font-family="Times New Roman, serif" font-size="15" fill="#54645f">500</text>
 <line x1="330.4" y1="310" x2="330.4" y2="315" stroke="#1f2a28" stroke-width="1"/>
-<text x="330.4" y="330" text-anchor="middle" font-family="Times New Roman, serif" font-size="12.5" fill="#54645f">1000</text>
+<text x="330.4" y="330" text-anchor="middle" font-family="Times New Roman, serif" font-size="15" fill="#54645f">1000</text>
 <line x1="463.6" y1="310" x2="463.6" y2="315" stroke="#1f2a28" stroke-width="1"/>
-<text x="463.6" y="330" text-anchor="middle" font-family="Times New Roman, serif" font-size="12.5" fill="#54645f">1500</text>
+<text x="463.6" y="330" text-anchor="middle" font-family="Times New Roman, serif" font-size="15" fill="#54645f">1500</text>
 <line x1="596.8" y1="310" x2="596.8" y2="315" stroke="#1f2a28" stroke-width="1"/>
-<text x="596.8" y="330" text-anchor="middle" font-family="Times New Roman, serif" font-size="12.5" fill="#54645f">2000</text>
+<text x="596.8" y="330" text-anchor="middle" font-family="Times New Roman, serif" font-size="15" fill="#54645f">2000</text>
 <line x1="730.0" y1="310" x2="730.0" y2="315" stroke="#1f2a28" stroke-width="1"/>
-<text x="730.0" y="330" text-anchor="middle" font-family="Times New Roman, serif" font-size="12.5" fill="#54645f">2500</text>
+<text x="730.0" y="330" text-anchor="middle" font-family="Times New Roman, serif" font-size="15" fill="#54645f">2500</text>
 <line x1="64" y1="310" x2="730" y2="310" stroke="#1f2a28" stroke-width="1.3"/>
-<text x="397.0" y="356" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="13.5" fill="#1f2a28">训练步数 step</text>
-<text x="18" y="179.0" text-anchor="middle" transform="rotate(-90 18 179.0)" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="13.5" fill="#1f2a28">区间平均 loss（噪声 MSE）</text>
+<text x="397.0" y="356" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="16" fill="#1f2a28">训练步数 step</text>
+<text x="18" y="179.0" text-anchor="middle" transform="rotate(-90 18 179.0)" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="16" fill="#1f2a28">区间平均 loss（噪声 MSE）</text>
 <path d="M 70.7,72.5 L 77.3,214.8 L 84.0,233.1 L 90.6,244.7 L 97.3,252.3 L 104.0,257.1 L 110.6,262.1 L 117.3,264.3 L 123.9,267.4 L 130.6,267.3 L 137.3,267.7 L 143.9,270.1 L 150.6,271.8 L 157.2,272.5 L 163.9,274.2 L 170.6,274.3 L 177.2,273.8 L 183.9,273.2 L 190.5,274.8 L 197.2,276.1 L 203.9,276.4 L 210.5,277.4 L 217.2,277.4 L 223.8,277.9 L 230.5,278.9 L 237.2,277.9 L 243.8,278.6 L 250.5,280.2 L 257.1,278.5 L 263.8,279.8 L 270.5,278.9 L 277.1,280.1 L 283.8,279.5 L 290.4,280.1 L 297.1,280.0 L 303.8,281.4 L 310.4,280.9 L 317.1,280.7 L 323.7,281.8 L 330.4,281.3 L 337.1,280.6 L 343.7,282.5 L 350.4,281.8 L 357.0,282.4 L 363.7,281.7 L 370.4,281.9 L 377.0,282.1 L 383.7,282.6 L 390.3,282.0 L 397.0,282.5 L 403.7,282.8 L 410.3,283.1 L 417.0,283.4 L 423.6,282.8 L 430.3,283.1 L 437.0,282.7 L 443.6,282.9 L 450.3,283.5 L 456.9,282.9 L 463.6,284.1 L 470.3,283.8 L 476.9,284.2 L 483.6,283.4 L 490.2,284.0 L 496.9,282.3 L 503.6,284.6 L 510.2,283.6 L 516.9,283.7 L 523.5,284.0 L 530.2,284.5 L 536.9,284.4 L 543.5,284.1 L 550.2,283.8 L 556.8,284.4 L 563.5,283.9 L 570.2,284.0 L 576.8,284.4 L 583.5,284.9 L 590.1,283.9 L 596.8,284.5 L 603.5,285.2 L 610.1,285.4 L 616.8,285.5 L 623.4,284.8 L 630.1,285.4 L 636.8,284.3 L 643.4,284.3 L 650.1,284.8 L 656.7,285.4 L 663.4,284.9 L 670.1,285.2 L 676.7,285.7 L 683.4,285.0 L 690.0,285.0 L 696.7,285.5 L 703.4,284.5 L 710.0,285.6 L 716.7,284.6 L 723.3,285.4 L 730.0,285.6 L 730.0,310 L 70.7,310 Z" fill="#2f6f65" opacity="0.08"/>
 <path d="M 70.7,72.5 L 77.3,214.8 L 84.0,233.1 L 90.6,244.7 L 97.3,252.3 L 104.0,257.1 L 110.6,262.1 L 117.3,264.3 L 123.9,267.4 L 130.6,267.3 L 137.3,267.7 L 143.9,270.1 L 150.6,271.8 L 157.2,272.5 L 163.9,274.2 L 170.6,274.3 L 177.2,273.8 L 183.9,273.2 L 190.5,274.8 L 197.2,276.1 L 203.9,276.4 L 210.5,277.4 L 217.2,277.4 L 223.8,277.9 L 230.5,278.9 L 237.2,277.9 L 243.8,278.6 L 250.5,280.2 L 257.1,278.5 L 263.8,279.8 L 270.5,278.9 L 277.1,280.1 L 283.8,279.5 L 290.4,280.1 L 297.1,280.0 L 303.8,281.4 L 310.4,280.9 L 317.1,280.7 L 323.7,281.8 L 330.4,281.3 L 337.1,280.6 L 343.7,282.5 L 350.4,281.8 L 357.0,282.4 L 363.7,281.7 L 370.4,281.9 L 377.0,282.1 L 383.7,282.6 L 390.3,282.0 L 397.0,282.5 L 403.7,282.8 L 410.3,283.1 L 417.0,283.4 L 423.6,282.8 L 430.3,283.1 L 437.0,282.7 L 443.6,282.9 L 450.3,283.5 L 456.9,282.9 L 463.6,284.1 L 470.3,283.8 L 476.9,284.2 L 483.6,283.4 L 490.2,284.0 L 496.9,282.3 L 503.6,284.6 L 510.2,283.6 L 516.9,283.7 L 523.5,284.0 L 530.2,284.5 L 536.9,284.4 L 543.5,284.1 L 550.2,283.8 L 556.8,284.4 L 563.5,283.9 L 570.2,284.0 L 576.8,284.4 L 583.5,284.9 L 590.1,283.9 L 596.8,284.5 L 603.5,285.2 L 610.1,285.4 L 616.8,285.5 L 623.4,284.8 L 630.1,285.4 L 636.8,284.3 L 643.4,284.3 L 650.1,284.8 L 656.7,285.4 L 663.4,284.9 L 670.1,285.2 L 676.7,285.7 L 683.4,285.0 L 690.0,285.0 L 696.7,285.5 L 703.4,284.5 L 710.0,285.6 L 716.7,284.6 L 723.3,285.4 L 730.0,285.6" fill="none" stroke="#2f6f65" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
 <circle cx="70.7" cy="72.5" r="4.2" fill="#b5793f" stroke="#fff" stroke-width="1.3"/>
 <circle cx="730.0" cy="285.6" r="4.2" fill="#2f6f65" stroke="#fff" stroke-width="1.3"/>
-<text x="80.7" y="62.5" font-family="Microsoft YaHei, sans-serif" font-size="12.5" fill="#7a5322">step 25：0.4532</text>
-<text x="722.0" y="263.6" text-anchor="end" font-family="Microsoft YaHei, sans-serif" font-size="12.5" fill="#2f6f65" font-weight="600">step 2500：0.0467</text>
+<text x="80.7" y="62.5" font-family="Microsoft YaHei, sans-serif" font-size="15" fill="#7a5322">step 25：0.4532</text>
+<text x="722.0" y="263.6" text-anchor="end" font-family="Microsoft YaHei, sans-serif" font-size="15" fill="#2f6f65" font-weight="600">step 2500：0.0467</text>
 <line x1="64.0" y1="285.6" x2="730.0" y2="285.6" stroke="#2f6f65" stroke-width="1" stroke-dasharray="4 4" opacity="0.6"/>
 </svg>
