@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+<rect width="1920" height="1080" fill="#ffffff"/>
+<circle cx="960" cy="540" r="330" fill="#eef6f3" opacity="0.55"/>
+<path d="M1120.0,540.0 C1147.0,540.0 1145.0,206.0 1172.0,206.0" fill="none" stroke="#2f7d73" stroke-width="7.0" stroke-linecap="round" opacity="0.82"/>
+<path d="M1472.0,206.0 C1488.6,206.0 1487.4,154.0 1504.0,154.0" fill="none" stroke="#2f7d73" stroke-width="3.2" stroke-linecap="round" opacity="0.5"/>
+<path d="M1472.0,206.0 C1488.6,206.0 1487.4,206.0 1504.0,206.0" fill="none" stroke="#2f7d73" stroke-width="3.2" stroke-linecap="round" opacity="0.5"/>
+<path d="M1472.0,206.0 C1488.6,206.0 1487.4,258.0 1504.0,258.0" fill="none" stroke="#2f7d73" stroke-width="3.2" stroke-linecap="round" opacity="0.5"/>
+<path d="M800.0,540.0 C775.0,540.0 777.0,330.0 752.0,330.0" fill="none" stroke="#3d76a3" stroke-width="7.0" stroke-linecap="round" opacity="0.82"/>
+<path d="M452.0,330.0 C434.3,330.0 435.7,278.0 418.0,278.0" fill="none" stroke="#3d76a3" stroke-width="3.2" stroke-linecap="round" opacity="0.5"/>
+<path d="M452.0,330.0 C434.3,330.0 435.7,330.0 418.0,330.0" fill="none" stroke="#3d76a3" stroke-width="3.2" stroke-linecap="round" opacity="0.5"/>
+<path d="M452.0,330.0 C434.3,330.0 435.7,382.0 418.0,382.0" fill="none" stroke="#3d76a3" stroke-width="3.2" stroke-linecap="round" opacity="0.5"/>
+<path d="M1120.0,540.0 C1147.0,540.0 1145.0,540.0 1172.0,540.0" fill="none" stroke="#7a65a0" stroke-width="7.0" stroke-linecap="round" opacity="0.82"/>
+<path d="M1472.0,540.0 C1488.6,540.0 1487.4,488.0 1504.0,488.0" fill="none" stroke="#7a65a0" stroke-width="3.2" stroke-linecap="round" opacity="0.5"/>
+<path d="M1472.0,540.0 C1488.6,540.0 1487.4,540.0 1504.0,540.0" fill="none" stroke="#7a65a0" stroke-width="3.2" stroke-linecap="round" opacity="0.5"/>
+<path d="M1472.0,540.0 C1488.6,540.0 1487.4,592.0 1504.0,592.0" fill="none" stroke="#7a65a0" stroke-width="3.2" stroke-linecap="round" opacity="0.5"/>
+<path d="M800.0,540.0 C775.0,540.0 777.0,750.0 752.0,750.0" fill="none" stroke="#aa7c30" stroke-width="7.0" stroke-linecap="round" opacity="0.82"/>
+<path d="M452.0,750.0 C434.3,750.0 435.7,698.0 418.0,698.0" fill="none" stroke="#aa7c30" stroke-width="3.2" stroke-linecap="round" opacity="0.5"/>
+<path d="M452.0,750.0 C434.3,750.0 435.7,750.0 418.0,750.0" fill="none" stroke="#aa7c30" stroke-width="3.2" stroke-linecap="round" opacity="0.5"/>
+<path d="M452.0,750.0 C434.3,750.0 435.7,802.0 418.0,802.0" fill="none" stroke="#aa7c30" stroke-width="3.2" stroke-linecap="round" opacity="0.5"/>
+<path d="M1120.0,540.0 C1147.0,540.0 1145.0,874.0 1172.0,874.0" fill="none" stroke="#5a8a4c" stroke-width="7.0" stroke-linecap="round" opacity="0.82"/>
+<path d="M1472.0,874.0 C1488.6,874.0 1487.4,822.0 1504.0,822.0" fill="none" stroke="#5a8a4c" stroke-width="3.2" stroke-linecap="round" opacity="0.5"/>
+<path d="M1472.0,874.0 C1488.6,874.0 1487.4,874.0 1504.0,874.0" fill="none" stroke="#5a8a4c" stroke-width="3.2" stroke-linecap="round" opacity="0.5"/>
+<path d="M1472.0,874.0 C1488.6,874.0 1487.4,926.0 1504.0,926.0" fill="none" stroke="#5a8a4c" stroke-width="3.2" stroke-linecap="round" opacity="0.5"/>
+<rect x="800.0" y="478.0" width="320.0" height="132.0" rx="30" fill="#0f2f2b" opacity="0.1"/>
+<rect x="800.0" y="474.0" width="320.0" height="132.0" rx="30" fill="#17453f"/>
+<rect x="826.0" y="492.0" width="40.0" height="4.0" rx="2" fill="#e0a94f"/>
+<text x="960" y="528" font-size="32" fill="#ffffff" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-weight="700" text-anchor="middle" letter-spacing="0.6">DDPM 数学推导</text>
+<text x="960" y="564" font-size="16.5" fill="#cfe3dd" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" text-anchor="middle" letter-spacing="0.6">五步：ELBO → 噪声 MSE</text>
+<rect x="1172.0" y="176.0" width="300.0" height="66.0" rx="33" fill="#0f2f2b" opacity="0.1"/>
+<rect x="1172.0" y="173.0" width="300.0" height="66.0" rx="33" fill="#2f7d73"/>
+<text x="1322.0" y="213.74" font-size="21.5" fill="#ffffff" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-weight="700" text-anchor="middle" letter-spacing="0.3">① 前向过程闭式化</text>
+<rect x="1504.0" y="134.0" width="386.0" height="40.0" rx="20" fill="#e9f4f1" stroke="#2f7d73" stroke-width="1.1"/>
+<text x="1520" y="159.4" font-size="15.5" fill="#1f5f58" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-weight="700">数学</text>
+<text x="1563.55" y="160.4" font-size="18.2" fill="#20302d" font-family="Microsoft YaHei, Noto Sans SC, sans-serif">重参数化 · 独立高斯相加 · 归纳法</text>
+<rect x="1504.0" y="186.0" width="386.0" height="40.0" rx="20" fill="#e9f4f1" stroke="#2f7d73" stroke-width="1.1"/>
+<text x="1520" y="211.4" font-size="15.5" fill="#1f5f58" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-weight="700">公式</text>
+<text x="1563.55" y="212.4" font-size="18.2" fill="#20302d" font-family="Cambria Math, Microsoft YaHei, serif">xₜ = √ᾱₜ x₀ + √(1 − ᾱₜ) ε</text>
+<rect x="1504.0" y="238.0" width="386.0" height="40.0" rx="20" fill="#e9f4f1" stroke="#2f7d73" stroke-width="1.1"/>
+<text x="1520" y="263.4" font-size="15.5" fill="#1f5f58" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-weight="700">作用</text>
+<text x="1563.55" y="264.4" font-size="18.2" fill="#20302d" font-family="Microsoft YaHei, Noto Sans SC, sans-serif">任意 t 一步加噪；训练随机采 t</text>
+<rect x="452.0" y="300.0" width="300.0" height="66.0" rx="33" fill="#0f2f2b" opacity="0.1"/>
+<rect x="452.0" y="297.0" width="300.0" height="66.0" rx="33" fill="#3d76a3"/>
+<text x="602.0" y="337.74" font-size="21.5" fill="#ffffff" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-weight="700" text-anchor="middle" letter-spacing="0.3">② 反向条件后验</text>
+<rect x="20.0" y="258.0" width="398.0" height="40.0" rx="20" fill="#ebf2f9" stroke="#3d76a3" stroke-width="1.1"/>
+<text x="36" y="283.4" font-size="15.5" fill="#29557a" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-weight="700">数学</text>
+<text x="79.55000000000001" y="284.4" font-size="18.2" fill="#20302d" font-family="Microsoft YaHei, Noto Sans SC, sans-serif">贝叶斯公式 · 高斯配方 · 精度加权</text>
+<rect x="20.0" y="310.0" width="398.0" height="40.0" rx="20" fill="#ebf2f9" stroke="#3d76a3" stroke-width="1.1"/>
+<text x="36" y="335.4" font-size="15.5" fill="#29557a" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-weight="700">公式</text>
+<text x="79.55000000000001" y="336.4" font-size="18.2" fill="#20302d" font-family="Cambria Math, Microsoft YaHei, serif">q(xₜ₋₁|xₜ,x₀) = N(μ̃ₜ, β̃ₜ I)</text>
+<rect x="20.0" y="362.0" width="398.0" height="40.0" rx="20" fill="#ebf2f9" stroke="#3d76a3" stroke-width="1.1"/>
+<text x="36" y="387.4" font-size="15.5" fill="#29557a" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-weight="700">作用</text>
+<text x="79.55000000000001" y="388.4" font-size="18.2" fill="#20302d" font-family="Microsoft YaHei, Noto Sans SC, sans-serif">真实反向一步的参照；网络只预测噪声</text>
+<rect x="1172.0" y="510.0" width="300.0" height="66.0" rx="33" fill="#0f2f2b" opacity="0.1"/>
+<rect x="1172.0" y="507.0" width="300.0" height="66.0" rx="33" fill="#7a65a0"/>
+<text x="1322.0" y="547.74" font-size="21.5" fill="#ffffff" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-weight="700" text-anchor="middle" letter-spacing="0.3">③ ELBO 变分下界分解</text>
+<rect x="1504.0" y="468.0" width="386.0" height="40.0" rx="20" fill="#f1eef8" stroke="#7a65a0" stroke-width="1.1"/>
+<text x="1520" y="493.4" font-size="15.5" fill="#564474" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-weight="700">数学</text>
+<text x="1563.55" y="494.4" font-size="18.2" fill="#20302d" font-family="Microsoft YaHei, Noto Sans SC, sans-serif">Jensen 不等式 · KL 链式 · 马尔可夫链</text>
+<rect x="1504.0" y="520.0" width="386.0" height="40.0" rx="20" fill="#f1eef8" stroke="#7a65a0" stroke-width="1.1"/>
+<text x="1520" y="545.4" font-size="15.5" fill="#564474" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-weight="700">公式</text>
+<text x="1563.55" y="546.4" font-size="18.2" fill="#20302d" font-family="Cambria Math, Microsoft YaHei, serif">−log pθ(x₀) ≤ L_T + ΣLₜ₋₁ + L₀</text>
+<rect x="1504.0" y="572.0" width="386.0" height="40.0" rx="20" fill="#f1eef8" stroke="#7a65a0" stroke-width="1.1"/>
+<text x="1520" y="597.4" font-size="15.5" fill="#564474" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-weight="700">作用</text>
+<text x="1563.55" y="598.4" font-size="18.2" fill="#20302d" font-family="Microsoft YaHei, Noto Sans SC, sans-serif">log pθ(x₀) 变可优化下界；拆出 T 项</text>
+<rect x="452.0" y="720.0" width="300.0" height="66.0" rx="33" fill="#0f2f2b" opacity="0.1"/>
+<rect x="452.0" y="717.0" width="300.0" height="66.0" rx="33" fill="#aa7c30"/>
+<text x="602.0" y="757.74" font-size="21.5" fill="#ffffff" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-weight="700" text-anchor="middle" letter-spacing="0.3">④ KL 化简 → 噪声预测</text>
+<rect x="20.0" y="678.0" width="398.0" height="40.0" rx="20" fill="#faf3e4" stroke="#aa7c30" stroke-width="1.1"/>
+<text x="36" y="703.4" font-size="15.5" fill="#7c5a1f" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-weight="700">数学</text>
+<text x="79.55000000000001" y="704.4" font-size="18.2" fill="#20302d" font-family="Microsoft YaHei, Noto Sans SC, sans-serif">高斯 KL 闭式 · 配方代入 · 参数化 εθ</text>
+<rect x="20.0" y="730.0" width="398.0" height="40.0" rx="20" fill="#faf3e4" stroke="#aa7c30" stroke-width="1.1"/>
+<text x="36" y="755.4" font-size="15.5" fill="#7c5a1f" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-weight="700">公式</text>
+<text x="79.55000000000001" y="756.4" font-size="18.2" fill="#20302d" font-family="Cambria Math, Microsoft YaHei, serif">Lₜ₋₁ = Cₜ + wₜ‖ε − εθ(xₜ,t)‖²</text>
+<rect x="20.0" y="782.0" width="398.0" height="40.0" rx="20" fill="#faf3e4" stroke="#aa7c30" stroke-width="1.1"/>
+<text x="36" y="807.4" font-size="15.5" fill="#7c5a1f" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-weight="700">作用</text>
+<text x="79.55000000000001" y="808.4" font-size="17.3" fill="#20302d" font-family="Microsoft YaHei, Noto Sans SC, sans-serif">分布距离 → 噪声 MSE；不学方差、可反传</text>
+<rect x="1172.0" y="844.0" width="300.0" height="66.0" rx="33" fill="#0f2f2b" opacity="0.1"/>
+<rect x="1172.0" y="841.0" width="300.0" height="66.0" rx="33" fill="#5a8a4c"/>
+<text x="1322.0" y="881.74" font-size="21.5" fill="#ffffff" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-weight="700" text-anchor="middle" letter-spacing="0.3">⑤ 简化训练目标 L_simple</text>
+<rect x="1504.0" y="802.0" width="386.0" height="40.0" rx="20" fill="#eef6ea" stroke="#5a8a4c" stroke-width="1.1"/>
+<text x="1520" y="827.4" font-size="15.5" fill="#3e6535" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-weight="700">数学</text>
+<text x="1563.55" y="828.4" font-size="16.7" fill="#20302d" font-family="Microsoft YaHei, Noto Sans SC, sans-serif">条件期望 = MSE 最优 · 重加权 · 蒙特卡洛</text>
+<rect x="1504.0" y="854.0" width="386.0" height="40.0" rx="20" fill="#eef6ea" stroke="#5a8a4c" stroke-width="1.1"/>
+<text x="1520" y="879.4" font-size="15.5" fill="#3e6535" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-weight="700">公式</text>
+<text x="1563.55" y="880.4" font-size="18.2" fill="#20302d" font-family="Cambria Math, Microsoft YaHei, serif">L_simple = E‖ε − εθ(xₜ,t)‖²</text>
+<rect x="1504.0" y="906.0" width="386.0" height="40.0" rx="20" fill="#eef6ea" stroke="#5a8a4c" stroke-width="1.1"/>
+<text x="1520" y="931.4" font-size="15.5" fill="#3e6535" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-weight="700">作用</text>
+<text x="1563.55" y="932.4" font-size="18.2" fill="#20302d" font-family="Microsoft YaHei, Noto Sans SC, sans-serif">一行 loss 可训练；εθ 等价 score</text>
+<text x="36" y="1058" font-size="14" fill="#7b8c88" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" letter-spacing="0.4">DDPM 数学推导 · 汇报思维导图（XMind 风格）</text>
+<text x="1884" y="1058" font-size="14" fill="#7b8c88" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" text-anchor="end" letter-spacing="0.3">来源：ddpm-math-selfstudy 讲义第 1–5 章 ｜ 实验报告 ddpm_learning_report.pdf</text>
+</svg>
