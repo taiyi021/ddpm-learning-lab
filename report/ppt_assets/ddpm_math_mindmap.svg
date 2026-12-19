@@ -1,0 +1,157 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+<rect width="1920" height="1080" fill="#ffffff"/>
+<rect x="38" y="42" width="5" height="24" rx="2.5" fill="#25564f"/>
+<text x="54" y="62" font-size="23" fill="#163f39" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-weight="700" letter-spacing="0.4">总览 · DDPM 模型</text>
+<rect x="388" y="42" width="5" height="24" rx="2.5" fill="#25564f"/>
+<text x="404" y="62" font-size="23" fill="#163f39" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-weight="700" letter-spacing="0.4">① 五步推导主线</text>
+<rect x="890" y="42" width="5" height="24" rx="2.5" fill="#25564f"/>
+<text x="906" y="62" font-size="23" fill="#163f39" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-weight="700" letter-spacing="0.4">每一步用到的数学知识</text>
+<rect x="1406" y="42" width="5" height="24" rx="2.5" fill="#25564f"/>
+<text x="1422" y="62" font-size="23" fill="#163f39" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-weight="700" letter-spacing="0.4">这一步在 DDPM 中做了什么 · 有什么用</text>
+<line x1="36" y1="80" x2="1884" y2="80" stroke="#d7dfdb" stroke-width="1.2"/>
+<rect x="36" y="435.0" width="288" height="252" rx="18" fill="#17453f"/>
+<rect x="36" y="435.0" width="288" height="6" rx="3" fill="#c98a3a"/>
+<text x="62" y="513.0" font-size="42" fill="#ffffff" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-weight="700" letter-spacing="0.5">DDPM 模型</text>
+<text x="63" y="547.0" font-size="17.5" fill="#cfe3dd" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" letter-spacing="1.2">去噪扩散概率模型</text>
+<line x1="62" y1="569.0" x2="298" y2="569.0" stroke="#ffffff" stroke-width="1" opacity="0.35"/>
+<circle cx="70" cy="599.0" r="3.6" fill="#e6b25e"/>
+<text x="84" y="605.0" font-size="16.5" fill="#eef6f3" font-family="Microsoft YaHei, Noto Sans SC, sans-serif">前向加噪 q：固定、无参数</text>
+<circle cx="70" cy="631.0" r="3.6" fill="#e6b25e"/>
+<text x="84" y="637.0" font-size="16.5" fill="#eef6f3" font-family="Microsoft YaHei, Noto Sans SC, sans-serif">反向去噪 pθ：用网络学习</text>
+<circle cx="70" cy="663.0" r="3.6" fill="#e6b25e"/>
+<text x="84" y="669.0" font-size="16.5" fill="#eef6f3" font-family="Microsoft YaHei, Noto Sans SC, sans-serif">训练目标：ELBO → 噪声 MSE</text>
+<path d="M324,561.0 C359.2,561.0 352.8,185.0 388,185.0" fill="none" stroke="#2e7a71" stroke-width="2.0" opacity="0.42"/>
+<path d="M324,561.0 C359.2,561.0 352.8,373.0 388,373.0" fill="none" stroke="#3c6f9c" stroke-width="2.0" opacity="0.42"/>
+<path d="M324,561.0 C359.2,561.0 352.8,561.0 388,561.0" fill="none" stroke="#75609a" stroke-width="2.0" opacity="0.42"/>
+<path d="M324,561.0 C359.2,561.0 352.8,749.0 388,749.0" fill="none" stroke="#a5782c" stroke-width="2.0" opacity="0.42"/>
+<path d="M324,561.0 C359.2,561.0 352.8,937.0 388,937.0" fill="none" stroke="#55824a" stroke-width="2.0" opacity="0.42"/>
+<circle cx="324" cy="561.0" r="4.5" fill="#17453f"/>
+<rect x="388" y="98" width="456" height="174" rx="12" fill="#ebf5f2" stroke="#2e7a71" stroke-width="1.1"/>
+<rect x="388" y="112" width="5.5" height="146" rx="2.7" fill="#2e7a71"/>
+<circle cx="430" cy="138" r="18" fill="#2e7a71"/>
+<text x="430" y="144" font-size="17" fill="#ffffff" font-family="Microsoft YaHei" font-weight="700" text-anchor="middle">01</text>
+<text x="456" y="148" font-size="24.5" fill="#1f5f58" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-weight="700" letter-spacing="0.3">前向过程闭式化</text>
+<text x="422" y="214" font-size="22" fill="#1f5f58" font-family="Cambria Math, Microsoft YaHei, serif">xₜ = √ᾱₜ · x₀ + √(1 − ᾱₜ) · ε</text>
+<text x="422" y="250" font-size="15" fill="#5f706c" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" letter-spacing="0.4">单步 → 多步闭式</text>
+<line x1="844" y1="185.0" x2="884" y2="185.0" stroke="#2e7a71" stroke-width="2.0" opacity="0.65"/>
+<polygon points="882,180.4 890,185.0 882,189.6" fill="#2e7a71" opacity="0.8"/>
+<rect x="890" y="98" width="478" height="174" rx="12" fill="#fbfcfa" stroke="#d9e0dc" stroke-width="1.0"/>
+<circle cx="916" cy="133.5" r="3.2" fill="#2e7a71"/>
+<text x="928" y="140" font-size="19" fill="#22302d" font-family="Microsoft YaHei, Noto Sans SC, sans-serif">条件高斯 + 重参数化：x = μ + σz</text>
+<circle cx="916" cy="163.5" r="3.2" fill="#2e7a71"/>
+<text x="928" y="170" font-size="19" fill="#22302d" font-family="Microsoft YaHei, Noto Sans SC, sans-serif">独立高斯相加：均值相加、方差相加</text>
+<circle cx="916" cy="193.5" r="3.2" fill="#2e7a71"/>
+<text x="928" y="200" font-size="19" fill="#22302d" font-family="Microsoft YaHei, Noto Sans SC, sans-serif">数学归纳法：从单步递推到任意 t</text>
+<circle cx="916" cy="223.5" r="3.2" fill="#2e7a71"/>
+<text x="928" y="230" font-size="19" fill="#22302d" font-family="Microsoft YaHei, Noto Sans SC, sans-serif">累计信号 ᾱₜ = ∏ αₛ，αₜ = 1 − βₜ</text>
+<line x1="1368" y1="185.0" x2="1400" y2="185.0" stroke="#2e7a71" stroke-width="2.0" opacity="0.65"/>
+<polygon points="1398,180.4 1406,185.0 1398,189.6" fill="#2e7a71" opacity="0.8"/>
+<rect x="1406" y="98" width="478" height="174" rx="12" fill="#ffffff" stroke="#d9e0dc" stroke-width="1.0"/>
+<text x="1428" y="132" font-size="19" fill="#1f5f58" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-weight="700">做了什么｜<tspan fill="#24302d" font-weight="400">定义 q(xₜ|x₀) 闭式：任意 t</tspan></text>
+<text x="1428" y="159" font-size="19" fill="#24302d" font-family="Microsoft YaHei, Noto Sans SC, sans-serif">可一步采出带噪图</text>
+<text x="1428" y="198" font-size="19" fill="#1f5f58" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-weight="700">有什么用｜<tspan fill="#24302d" font-weight="400">训练时随机采 t 一次加噪造样本对；</tspan></text>
+<text x="1428" y="225" font-size="19" fill="#24302d" font-family="Microsoft YaHei, Noto Sans SC, sans-serif">是后验与 ELBO 化简的地基</text>
+<rect x="388" y="286" width="456" height="174" rx="12" fill="#edf3f8" stroke="#3c6f9c" stroke-width="1.1"/>
+<rect x="388" y="300" width="5.5" height="146" rx="2.7" fill="#3c6f9c"/>
+<circle cx="430" cy="326" r="18" fill="#3c6f9c"/>
+<text x="430" y="332" font-size="17" fill="#ffffff" font-family="Microsoft YaHei" font-weight="700" text-anchor="middle">02</text>
+<text x="456" y="336" font-size="24.5" fill="#2d5578" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-weight="700" letter-spacing="0.3">反向条件后验</text>
+<text x="422" y="402" font-size="22" fill="#2d5578" font-family="Cambria Math, Microsoft YaHei, serif">q(xₜ₋₁ | xₜ, x₀) = N(μ̃ₜ, β̃ₜ I)</text>
+<text x="422" y="438" font-size="15" fill="#5f706c" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" letter-spacing="0.4">贝叶斯 → 高斯后验</text>
+<line x1="844" y1="373.0" x2="884" y2="373.0" stroke="#3c6f9c" stroke-width="2.0" opacity="0.65"/>
+<polygon points="882,368.4 890,373.0 882,377.6" fill="#3c6f9c" opacity="0.8"/>
+<rect x="890" y="286" width="478" height="174" rx="12" fill="#fbfcfa" stroke="#d9e0dc" stroke-width="1.0"/>
+<circle cx="916" cy="321.5" r="3.2" fill="#3c6f9c"/>
+<text x="928" y="328" font-size="19" fill="#22302d" font-family="Microsoft YaHei, Noto Sans SC, sans-serif">贝叶斯公式与条件概率乘法链</text>
+<circle cx="916" cy="351.5" r="3.2" fill="#3c6f9c"/>
+<text x="928" y="358" font-size="19" fill="#22302d" font-family="Microsoft YaHei, Noto Sans SC, sans-serif">马尔可夫性：只保留相邻时间步</text>
+<circle cx="916" cy="381.5" r="3.2" fill="#3c6f9c"/>
+<text x="928" y="388" font-size="19" fill="#22302d" font-family="Microsoft YaHei, Noto Sans SC, sans-serif">高斯配方（配平方）：读出均值、方差</text>
+<circle cx="916" cy="411.5" r="3.2" fill="#3c6f9c"/>
+<text x="928" y="418" font-size="19" fill="#22302d" font-family="Microsoft YaHei, Noto Sans SC, sans-serif">精度相加，均值按精度加权</text>
+<line x1="1368" y1="373.0" x2="1400" y2="373.0" stroke="#3c6f9c" stroke-width="2.0" opacity="0.65"/>
+<polygon points="1398,368.4 1406,373.0 1398,377.6" fill="#3c6f9c" opacity="0.8"/>
+<rect x="1406" y="286" width="478" height="174" rx="12" fill="#ffffff" stroke="#d9e0dc" stroke-width="1.0"/>
+<text x="1428" y="320" font-size="19" fill="#2d5578" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-weight="700">做了什么｜<tspan fill="#24302d" font-weight="400">用贝叶斯公式 + 高斯配方，</tspan></text>
+<text x="1428" y="347" font-size="19" fill="#24302d" font-family="Microsoft YaHei, Noto Sans SC, sans-serif">求出真实反向一步的高斯分布</text>
+<text x="1428" y="386" font-size="19" fill="#2d5578" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-weight="700">有什么用｜<tspan fill="#24302d" font-weight="400">作为 ELBO 每步 KL 的参照；</tspan></text>
+<text x="1428" y="413" font-size="19" fill="#24302d" font-family="Microsoft YaHei, Noto Sans SC, sans-serif">均值改写成 ε 形式，网络只需预测噪声</text>
+<rect x="388" y="474" width="456" height="174" rx="12" fill="#f3f0f8" stroke="#75609a" stroke-width="1.1"/>
+<rect x="388" y="488" width="5.5" height="146" rx="2.7" fill="#75609a"/>
+<circle cx="430" cy="514" r="18" fill="#75609a"/>
+<text x="430" y="520" font-size="17" fill="#ffffff" font-family="Microsoft YaHei" font-weight="700" text-anchor="middle">03</text>
+<text x="456" y="524" font-size="24.5" fill="#5b4a75" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-weight="700" letter-spacing="0.3">ELBO 变分下界分解</text>
+<text x="422" y="590" font-size="22" fill="#5b4a75" font-family="Cambria Math, Microsoft YaHei, serif">−log pθ(x₀) ≤ L_T + Σ Lₜ₋₁ + L₀</text>
+<text x="422" y="626" font-size="15" fill="#5f706c" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" letter-spacing="0.4">似然 → 下界分解</text>
+<line x1="844" y1="561.0" x2="884" y2="561.0" stroke="#75609a" stroke-width="2.0" opacity="0.65"/>
+<polygon points="882,556.4 890,561.0 882,565.6" fill="#75609a" opacity="0.8"/>
+<rect x="890" y="474" width="478" height="174" rx="12" fill="#fbfcfa" stroke="#d9e0dc" stroke-width="1.0"/>
+<circle cx="916" cy="509.5" r="3.2" fill="#75609a"/>
+<text x="928" y="516" font-size="19" fill="#22302d" font-family="Microsoft YaHei, Noto Sans SC, sans-serif">变分推断 / Jensen 不等式：log pθ ≥ ELBO</text>
+<circle cx="916" cy="539.5" r="3.2" fill="#75609a"/>
+<text x="928" y="546" font-size="19" fill="#22302d" font-family="Microsoft YaHei, Noto Sans SC, sans-serif">KL 非负性与链式分解</text>
+<circle cx="916" cy="569.5" r="3.2" fill="#75609a"/>
+<text x="928" y="576" font-size="19" fill="#22302d" font-family="Microsoft YaHei, Noto Sans SC, sans-serif">马尔可夫链拆联合：q = ∏ q(xₜ|xₜ₋₁)</text>
+<circle cx="916" cy="599.5" r="3.2" fill="#75609a"/>
+<text x="928" y="606" font-size="19" fill="#22302d" font-family="Microsoft YaHei, Noto Sans SC, sans-serif">前向 q 固定，反向 pθ 可学</text>
+<line x1="1368" y1="561.0" x2="1400" y2="561.0" stroke="#75609a" stroke-width="2.0" opacity="0.65"/>
+<polygon points="1398,556.4 1406,561.0 1398,565.6" fill="#75609a" opacity="0.8"/>
+<rect x="1406" y="474" width="478" height="174" rx="12" fill="#ffffff" stroke="#d9e0dc" stroke-width="1.0"/>
+<text x="1428" y="508" font-size="19" fill="#5b4a75" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-weight="700">做了什么｜<tspan fill="#24302d" font-weight="400">把算不动的 log pθ(x₀) 变成可优化下界，</tspan></text>
+<text x="1428" y="535" font-size="19" fill="#24302d" font-family="Microsoft YaHei, Noto Sans SC, sans-serif">并按时间步拆成 T 项</text>
+<text x="1428" y="574" font-size="19" fill="#5b4a75" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-weight="700">有什么用｜<tspan fill="#24302d" font-weight="400">训练目标合法化；分清 L_T 常数、L₀</tspan></text>
+<text x="1428" y="601" font-size="19" fill="#24302d" font-family="Microsoft YaHei, Noto Sans SC, sans-serif">小项、Lₜ₋₁ 主项</text>
+<rect x="388" y="662" width="456" height="174" rx="12" fill="#faf4e6" stroke="#a5782c" stroke-width="1.1"/>
+<rect x="388" y="676" width="5.5" height="146" rx="2.7" fill="#a5782c"/>
+<circle cx="430" cy="702" r="18" fill="#a5782c"/>
+<text x="430" y="708" font-size="17" fill="#ffffff" font-family="Microsoft YaHei" font-weight="700" text-anchor="middle">04</text>
+<text x="456" y="712" font-size="24.5" fill="#7d5a1e" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-weight="700" letter-spacing="0.3">高斯 KL 化简 → 噪声预测</text>
+<text x="422" y="778" font-size="22" fill="#7d5a1e" font-family="Cambria Math, Microsoft YaHei, serif">Lₜ₋₁ = Cₜ + wₜ ‖ε − εθ(xₜ, t)‖²</text>
+<text x="422" y="814" font-size="15" fill="#5f706c" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" letter-spacing="0.4">分布距离 → 逐像素误差</text>
+<line x1="844" y1="749.0" x2="884" y2="749.0" stroke="#a5782c" stroke-width="2.0" opacity="0.65"/>
+<polygon points="882,744.4 890,749.0 882,753.6" fill="#a5782c" opacity="0.8"/>
+<rect x="890" y="662" width="478" height="174" rx="12" fill="#fbfcfa" stroke="#d9e0dc" stroke-width="1.0"/>
+<circle cx="916" cy="697.5" r="3.2" fill="#a5782c"/>
+<text x="928" y="704" font-size="19" fill="#22302d" font-family="Microsoft YaHei, Noto Sans SC, sans-serif">两个高斯 KL 闭式：均值项 + 方差项</text>
+<circle cx="916" cy="727.5" r="3.2" fill="#a5782c"/>
+<text x="928" y="734" font-size="19" fill="#22302d" font-family="Microsoft YaHei, Noto Sans SC, sans-serif">配方代入：μ̃ₜ − μθ = 系数 × (ε − εθ)</text>
+<circle cx="916" cy="757.5" r="3.2" fill="#a5782c"/>
+<text x="928" y="764" font-size="19" fill="#22302d" font-family="Microsoft YaHei, Noto Sans SC, sans-serif">参数化：网络输出由 μθ 改为 εθ(xₜ, t)</text>
+<circle cx="916" cy="787.5" r="3.2" fill="#a5782c"/>
+<text x="928" y="794" font-size="19" fill="#22302d" font-family="Microsoft YaHei, Noto Sans SC, sans-serif">合并常数项，只剩逐元素平方误差</text>
+<line x1="1368" y1="749.0" x2="1400" y2="749.0" stroke="#a5782c" stroke-width="2.0" opacity="0.65"/>
+<polygon points="1398,744.4 1406,749.0 1398,753.6" fill="#a5782c" opacity="0.8"/>
+<rect x="1406" y="662" width="478" height="174" rx="12" fill="#ffffff" stroke="#d9e0dc" stroke-width="1.0"/>
+<text x="1428" y="696" font-size="19" fill="#7d5a1e" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-weight="700">做了什么｜<tspan fill="#24302d" font-weight="400">用高斯 KL 闭式，把 Lₜ₋₁</tspan></text>
+<text x="1428" y="723" font-size="19" fill="#24302d" font-family="Microsoft YaHei, Noto Sans SC, sans-serif">化成预测噪声的均方误差</text>
+<text x="1428" y="762" font-size="19" fill="#7d5a1e" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-weight="700">有什么用｜<tspan fill="#24302d" font-weight="400">网络输出 εθ 与图像同形、不用学方差；</tspan></text>
+<text x="1428" y="789" font-size="19" fill="#24302d" font-family="Microsoft YaHei, Noto Sans SC, sans-serif">loss 可反向传播</text>
+<rect x="388" y="850" width="456" height="174" rx="12" fill="#eff6ec" stroke="#55824a" stroke-width="1.1"/>
+<rect x="388" y="864" width="5.5" height="146" rx="2.7" fill="#55824a"/>
+<circle cx="430" cy="890" r="18" fill="#55824a"/>
+<text x="430" y="896" font-size="17" fill="#ffffff" font-family="Microsoft YaHei" font-weight="700" text-anchor="middle">05</text>
+<text x="456" y="900" font-size="24.5" fill="#3f6535" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-weight="700" letter-spacing="0.3">简化训练目标 L_simple</text>
+<text x="422" y="966" font-size="22" fill="#3f6535" font-family="Cambria Math, Microsoft YaHei, serif">L_simple = E‖ε − εθ(xₜ, t)‖²</text>
+<text x="422" y="1002" font-size="15" fill="#5f706c" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" letter-spacing="0.4">ELBO → 可训练目标</text>
+<line x1="844" y1="937.0" x2="884" y2="937.0" stroke="#55824a" stroke-width="2.0" opacity="0.65"/>
+<polygon points="882,932.4 890,937.0 882,941.6" fill="#55824a" opacity="0.8"/>
+<rect x="890" y="850" width="478" height="174" rx="12" fill="#fbfcfa" stroke="#d9e0dc" stroke-width="1.0"/>
+<circle cx="916" cy="885.5" r="3.2" fill="#55824a"/>
+<text x="928" y="892" font-size="19" fill="#22302d" font-family="Microsoft YaHei, Noto Sans SC, sans-serif">条件期望 = MSE 最优预测：E[ε|xₜ]</text>
+<circle cx="916" cy="915.5" r="3.2" fill="#55824a"/>
+<text x="928" y="922" font-size="19" fill="#22302d" font-family="Microsoft YaHei, Noto Sans SC, sans-serif">重新加权：丢掉 wₜ 是设计选择</text>
+<circle cx="916" cy="945.5" r="3.2" fill="#55824a"/>
+<text x="928" y="952" font-size="19" fill="#22302d" font-family="Microsoft YaHei, Noto Sans SC, sans-serif">蒙特卡洛估计：随机 t、x₀、ε 近似期望</text>
+<circle cx="916" cy="975.5" r="3.2" fill="#55824a"/>
+<text x="928" y="982" font-size="19" fill="#22302d" font-family="Microsoft YaHei, Noto Sans SC, sans-serif">输出一行可执行的训练 loss</text>
+<line x1="1368" y1="937.0" x2="1400" y2="937.0" stroke="#55824a" stroke-width="2.0" opacity="0.65"/>
+<polygon points="1398,932.4 1406,937.0 1398,941.6" fill="#55824a" opacity="0.8"/>
+<rect x="1406" y="850" width="478" height="174" rx="12" fill="#ffffff" stroke="#d9e0dc" stroke-width="1.0"/>
+<text x="1428" y="884" font-size="19" fill="#3f6535" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-weight="700">做了什么｜<tspan fill="#24302d" font-weight="400">丢掉权重 wₜ 得 L_simple，</tspan></text>
+<text x="1428" y="911" font-size="19" fill="#24302d" font-family="Microsoft YaHei, Noto Sans SC, sans-serif">并说明最优解是条件期望 E[ε|xₜ]</text>
+<text x="1428" y="950" font-size="19" fill="#3f6535" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-weight="700">有什么用｜<tspan fill="#24302d" font-weight="400">一行代码实现训练循环；εθ 等价于学</tspan></text>
+<text x="1428" y="977" font-size="19" fill="#24302d" font-family="Microsoft YaHei, Noto Sans SC, sans-serif">score，是采样与 DDIM 的起点</text>
+<line x1="36" y1="1042" x2="1884" y2="1042" stroke="#d7dfdb" stroke-width="1"/>
+<text x="36" y="1066" font-size="14.5" fill="#5f706c" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" letter-spacing="0.5">DDPM 数学推导 · 汇报思维导图</text>
+<text x="1884" y="1066" font-size="14.5" fill="#5f706c" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" text-anchor="end" letter-spacing="0.3">推导主线：前向闭式 → 反向后验 → ELBO 分解 → KL 化简 → 噪声 MSE ｜ 来源：ddpm-math-selfstudy 讲义第 1–5 章</text>
+</svg>
