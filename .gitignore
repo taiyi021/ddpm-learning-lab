@@ -21,3 +21,6 @@ report/.build/
 Thumbs.db
 .idea/
 .vscode/
+
+# Preview/canvas metadata
+*.miora
