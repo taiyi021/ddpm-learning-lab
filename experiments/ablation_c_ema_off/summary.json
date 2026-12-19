@@ -1,0 +1,36 @@
+{
+  "experiment": "ablation_c_ema_off",
+  "change": "sample weights: ema -> model (raw)",
+  "checkpoint": "experiments/baseline_linear_eps_ema/ckpt_last.pt",
+  "checkpoint_step": 2500,
+  "control": {
+    "seed": 123,
+    "n": 64,
+    "T": 1000,
+    "sampler": "ddpm_ancestral",
+    "posterior_variance": "beta_t",
+    "clip_denoised": true
+  },
+  "ema_on": {
+    "weights": "ema",
+    "elapsed_sec": 9.205,
+    "x0_clip_fraction": 0.201218,
+    "sample_mean": -0.5391,
+    "sample_std": 0.5239,
+    "grid": "experiments/baseline_linear_eps_ema/sample_grid.png"
+  },
+  "ema_off": {
+    "weights": "model",
+    "elapsed_sec": 9.284,
+    "x0_clip_fraction": 0.308949,
+    "sample_mean": -0.6737,
+    "sample_std": 0.5848,
+    "grid": "experiments/ablation_c_ema_off/sample_grid.png"
+  },
+  "reference_mnist_normalized": {
+    "mean": -0.7387,
+    "std": 0.6162
+  },
+  "training_ema_raw_l2_diff": 1.753034,
+  "comparison_image": "experiments/ablation_c_ema_off/compare_ema_on_vs_off.png"
+}

@@ -78,3 +78,27 @@
 - **卡片**：`experiments/ablation_d_width48/experiment_card.md`。
 - **可迁移方法**：容量旋钮也是单变量；同时记录 params/time/memory/paired samples；loss 降幅小不代表样本无差异，看 paired samples 而不是只看 loss；小预算需多 seed 才能下统计结论。
 - **下一步**：Ablation A（linear → cosine schedule）。
+
+## 2026-12-19 · 采样数值稳定修复（统一协议）+ Ablation C 重测
+
+- **触发**：Ablation A（cosine）首次用旧的无约束 ε 形式采样，64 张网格出现大片饱和白色块；诊断发现 cosine 尾部 $\beta_T=0.999$、$\alpha_T=0.001$、$\bar\alpha_T=2.43\times10^{-9}$，末几步把预测误差放大约 $1/\sqrt{\alpha_T}=31.6$ 倍，同时 $\sqrt{\beta_T}\approx1$ 的噪声继续注入，导致发散。
+- **统一修复**：`src/sample.py` 改为每步先算 $\hat x_0$（ε 或 x0 参数化都支持），`clip_denoised=True` 时裁到 $[-1,1]$，再用 x0 形式后验均值 $\mu=c_1x_t+c_2\hat x_0$（$c_1=\sqrt{\alpha_t}(1-\bar\alpha_{t-1})/(1-\bar\alpha_t)$，$c_2=\sqrt{\bar\alpha_{t-1}}\beta_t/(1-\bar\alpha_t)$，$\bar\alpha_0=1$）；$\sigma_t^2=\beta_t$、$t=1$ 不加噪。保留 `--no-clip-denoised` 开关用于复现旧失败。该修复应用到 baseline/A/C/D 全部模型（同 seed=123、n=64、T=1000），保证可比性。
+- **重采结果（统一协议）**：
+  - baseline EMA：9.205 s，裁剪比例 0.2012，mean/std −0.5391/0.5239；
+  - Ablation D width48 EMA：15.132 s，裁剪比例 0.2064，mean/std −0.6347/0.5398；
+  - Ablation C raw（EMA off）：9.284 s，裁剪比例 0.3089，mean/std −0.6737/0.5848；
+  - Ablation A cosine EMA：9.282 s，裁剪比例 0.1450，mean/std −0.6096/0.5532；
+  - 所有采样 determinism_check=true（maxdiff 0.0）；确定性检查均通过。
+- **Ablation C 更新后的观察**：统一裁剪后（此前无裁剪的对比不够稳定），同一个 step-2500 baseline checkpoint 上 **EMA off（raw 权重）明显比 EMA on 干净**：raw 网格中可辨认数字更多、灰噪声块更少，样本 mean/std 更接近 MNIST；EMA 反而滞后。解释候选：decay=0.995 有效窗口约 200 步，2500 步训练内 EMA 仍很强地带着随机初始化的滞后；EMA-raw L2 差 1.753。结论限定为“小预算下 EMA 非免费提升，可能不如 raw”，不推广为 EMA 永远差。
+- **失败/异常记录**：旧无约束 cosine 采样发散（已记录、已修复）；A 实验卡片已补充。
+- **单测**：`tests/test_cosine_schedule.py` 通过：β₁=4.128e-5、β_T=0.999（1 个截断值）、ᾱ_T=2.43e-9、ᾱ 单调；`test_schedule.py` 仍通过。
+- **可迁移方法**：不同 schedule 下不要用训练 loss 数值横比；采样器数值策略必须对全部对照模型一致，否则“schedule 效果”和“采样器稳定性”混淆。
+
+## 2026-12-19 · Ablation A · β schedule linear → cosine
+
+- **唯一改动**：`beta_schedule: linear → cosine`，`cosine_s=0.008`，$\beta_t$ 截断 ≤0.999；其余与 baseline 相同（seed=42、T=1000、ε、base=32、1,053,153 参数、batch=128、lr=2e-4、EMA 0.995、2500 steps）。
+- **代码**：`src/diffusion.py` 增加 `cosine_beta_schedule` 与 schedule 工厂（`cosine_s` 参数）；`src/train.py`/`src/sample.py` 传入 `cosine_s`；新增 `tests/test_cosine_schedule.py`、`configs/ablation_a_cosine.json`。
+- **训练结果**：interval loss 0.4532(step25)→0.0467(step2500，min 0.0464，下降 89.7%)；耗时 172.59 s（69.0 ms/step）；峰值显存 668.7 MB；EMA-raw L2 差 1.171；ckpt 重载通过。loss 数值高于 linear baseline（0.0277），但跨 schedule 不可直接比较（隐含时间权重不同）。
+- **采样结果（统一裁剪协议，seed=123，n=64）**：9.282 s（9.28 ms/step）；$\hat x_0$ 裁剪比例 0.1450；mean/std −0.6096/0.5532；determinism=true。配对图明显比 linear baseline 干净、噪声块更少。
+- **卡片**：`experiments/ablation_a_cosine/experiment_card.md`；曲线/对照图在 `experiments/ablation_a_cosine/`。
+- **下一步**：Ablation B（预测目标 ε → x0）。

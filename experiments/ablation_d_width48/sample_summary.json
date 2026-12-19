@@ -5,6 +5,9 @@
   "weights": "ema",
   "sampler": "ddpm_ancestral",
   "posterior_variance": "beta_t",
+  "clip_denoised": true,
+  "x0_clip_fraction": 0.206388,
+  "prediction_type": "epsilon",
   "seed": 123,
   "n": 64,
   "T": 1000,
@@ -14,15 +17,15 @@
     28
   ],
   "grid_path": "experiments/ablation_d_width48/sample_grid.png",
-  "elapsed_sec": 14.262,
-  "ms_per_step": 14.26,
-  "ms_per_image": 222.84,
-  "peak_cuda_mem_mb": 153.7,
+  "elapsed_sec": 15.132,
+  "ms_per_step": 15.13,
+  "ms_per_image": 236.43,
+  "peak_cuda_mem_mb": 154.1,
   "sample_stats": {
-    "mean": -0.6763,
-    "std": 0.5573,
-    "min": -1.0,
-    "max": 1.0
+    "mean": -0.6347,
+    "std": 0.5398,
+    "min": -0.9998,
+    "max": 0.9998
   },
   "determinism_check": true,
   "determinism_max_abs_diff": 0.0,
@@ -34,7 +37,7 @@
     "cuda_available": true,
     "device": "cuda",
     "git_branch": "exp/ddpm-learning",
-    "git_commit": "d20c140",
+    "git_commit": "f53c480",
     "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU",
     "vram_gb": 6.0
   }

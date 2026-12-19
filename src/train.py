@@ -82,6 +82,7 @@ def main():
         T=cfg["T"], beta_schedule=cfg["beta_schedule"],
         beta_start=cfg["beta_start"], beta_end=cfg["beta_end"],
         prediction_type=cfg["prediction_type"], device=device,
+        cosine_s=cfg.get("cosine_s", 0.008),
     )
     optimizer = torch.optim.AdamW(
         model.parameters(), lr=cfg["lr"], weight_decay=cfg["weight_decay"]

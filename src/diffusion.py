@@ -4,6 +4,8 @@ Notation in code vs. DDPM paper:
   The paper uses t = 1..T.  Arrays here are zero-indexed: index i = t - 1,
   so alphas_cumprod[-1] is \bar{\alpha}_T and t_idx passed to the model is 0..T-1.
 """
+import math
+
 import torch
 import torch.nn.functional as F
 
@@ -15,19 +17,38 @@ def linear_beta_schedule(T: int, beta_start: float, beta_end: float) -> torch.Te
     return torch.linspace(beta_start, beta_end, T, dtype=torch.float32)
 
 
+def cosine_beta_schedule(T: int, s: float = 0.008) -> torch.Tensor:
+    """Cosine schedule (Nichol & Dhariwal 2021):
+      \bar\alpha_t = f(t)/f(0), f(t)=cos((t/T + s)/(1+s) * pi/2)^2,
+      \beta_t = 1 - \bar\alpha_t / \bar\alpha_{t-1}, clipped to <= 0.999.
+    Index i=0..T-1 corresponds to paper t=1..T.
+    """
+    if T <= 0:
+        raise ValueError("T must be positive")
+    steps = torch.arange(T + 1, dtype=torch.float64)
+    f = torch.cos(((steps / T) + s) / (1.0 + s) * (math.pi / 2.0)) ** 2
+    alphas_cumprod_full = f / f[0]
+    betas = 1.0 - (alphas_cumprod_full[1:] / alphas_cumprod_full[:-1])
+    return betas.clamp(0.0, 0.999).to(torch.float32)
+
+
 class GaussianDiffusion:
     def __init__(self, T, beta_schedule, beta_start, beta_end,
-                 prediction_type="epsilon", device="cpu"):
-        if beta_schedule != "linear":
-            raise NotImplementedError("Phase 1 only implements the linear schedule")
+                 prediction_type="epsilon", device="cpu", cosine_s=0.008):
+        if beta_schedule not in ("linear", "cosine"):
+            raise NotImplementedError(f"unknown beta_schedule: {beta_schedule}")
         if prediction_type != "epsilon":
-            raise NotImplementedError("Phase 1 only implements epsilon prediction")
+            raise NotImplementedError("Phase 1-3 only implements epsilon prediction")
 
         self.T = int(T)
+        self.beta_schedule = beta_schedule
         self.prediction_type = prediction_type
         self.device = torch.device(device)
 
-        self.betas = linear_beta_schedule(self.T, beta_start, beta_end).to(self.device)
+        if beta_schedule == "linear":
+            self.betas = linear_beta_schedule(self.T, beta_start, beta_end).to(self.device)
+        else:
+            self.betas = cosine_beta_schedule(self.T, s=cosine_s).to(self.device)
         # \alpha_t = 1 - \beta_t
         self.alphas = 1.0 - self.betas
         # \bar{\alpha}_t = \prod_{s=1}^t \alpha_s  (index 0 corresponds to t=1)

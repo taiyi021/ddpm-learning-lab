@@ -1,0 +1,1 @@
+PYTHON="D:/conda_envs/pytorch/python.exe" python src/sample.py --ckpt experiments/baseline_linear_eps_ema/ckpt_last.pt --seed 123 --n 64
