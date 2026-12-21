@@ -1,0 +1,13 @@
+{
+  "name": "ddpm-handout-pdf",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Build docs/DDPM实验与讲义.pdf with Paged.js + puppeteer-core + Edge/Chrome",
+  "scripts": {
+    "render": "node render_pdf.js",
+    "verify": "python verify_pdf.py"
+  },
+  "dependencies": {
+    "puppeteer-core": "^26.2.0"
+  }
+}

@@ -1,0 +1,9 @@
+torch>=2.0
+torchvision>=0.15
+numpy>=1.24
+matplotlib>=3.7
+pillow>=9.0
+
+# 仅重建 PDF 讲义时需要（见 docs/handout_src/README.md）
+# pymupdf>=1.24
+# Node.js 22 + puppeteer-core + Microsoft Edge/Chrome

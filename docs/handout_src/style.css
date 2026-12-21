@@ -1,0 +1,949 @@
+/* =====================================================================
+   DDPM 实验与学习讲义 · 平板友好 A4 样式（Paged.js / Chromium 打印）
+   设计目标：11pt 正文、1.82 行距、浅色底框公式、代码不截断、图表居中带图注。
+   ===================================================================== */
+
+/* ---------------------------------------------------------- 页面与页眉页脚 */
+@page {
+  size: A4;
+  margin: 21mm 19mm 19mm 19mm;
+
+  @top-left {
+    content: string(chapter);
+    font-family: "Noto Sans SC", "Microsoft YaHei", sans-serif;
+    font-size: 8.2pt;
+    color: #5f716e;
+    vertical-align: bottom;
+    padding-bottom: 3mm;
+  }
+  @top-right {
+    content: "DDPM 实验与学习讲义";
+    font-family: "Noto Sans SC", "Microsoft YaHei", sans-serif;
+    font-size: 8.2pt;
+    color: #7a8c88;
+    vertical-align: bottom;
+    padding-bottom: 3mm;
+  }
+  @bottom-left {
+    content: "github.com/taiyi021/ddpm-learning-lab";
+    font-family: "Noto Sans SC", "Microsoft YaHei", sans-serif;
+    font-size: 7.8pt;
+    color: #8a9a96;
+    vertical-align: top;
+    padding-top: 3mm;
+  }
+  @bottom-right {
+    content: counter(page) " / " counter(pages);
+    font-family: "Noto Sans SC", "Microsoft YaHei", sans-serif;
+    font-size: 8.4pt;
+    color: #365b55;
+    vertical-align: top;
+    padding-top: 3mm;
+  }
+}
+
+@page cover {
+  margin: 0;
+  @top-left { content: none; }
+  @top-right { content: none; }
+  @bottom-left { content: none; }
+  @bottom-right { content: none; }
+}
+
+@page toc {
+  @top-left { content: "目录"; }
+  @bottom-right { content: counter(page) " / " counter(pages); }
+}
+
+/* ---------------------------------------------------------- 全局排版 */
+html {
+  font-size: 11pt;
+}
+
+body {
+  margin: 0;
+  font-family: "Noto Sans SC", "Microsoft YaHei", "PingFang SC", sans-serif;
+  font-size: 11pt;
+  line-height: 1.76;
+  color: #1c2a28;
+  text-align: left;
+  -webkit-font-smoothing: antialiased;
+  font-kerning: normal;
+}
+
+/* Paged.js 在 Chromium 下会把 last line 两端拉伸，这里关掉 */
+* {
+  text-align-last: auto !important;
+}
+
+p {
+  margin: 0 0 2.3mm;
+  text-indent: 2em;
+  orphans: 3;
+  widows: 3;
+}
+
+li p,
+.callout p,
+.cover p,
+td p,
+th p,
+figcaption p,
+.toc-page p {
+  text-indent: 0;
+}
+
+strong {
+  font-weight: 700;
+  color: #143f39;
+}
+
+em {
+  font-style: normal;
+  color: #9a5a22;
+  font-weight: 600;
+}
+
+a {
+  color: #1f6f66;
+  text-decoration: none;
+}
+
+/* ---------------------------------------------------------- 封面 */
+.cover {
+  page: cover;
+  position: relative;
+  width: 210mm;
+  height: 296mm;
+  box-sizing: border-box;
+  padding: 30mm 23mm 18mm 23mm;
+  background: #fbfdfc;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.cover-band {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 210mm;
+  height: 10mm;
+  background: #1f5f57;
+}
+
+.cover-band::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 10mm;
+  width: 58mm;
+  height: 2.2mm;
+  background: #c07a3e;
+}
+
+.cover::after {
+  content: "";
+  position: absolute;
+  right: -38mm;
+  top: 58mm;
+  width: 128mm;
+  height: 128mm;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 40%, #e2efeb 0%, rgba(226, 239, 235, 0) 68%);
+}
+
+.cover-top {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  border-bottom: 0.6pt solid #b9cbc6;
+  padding-bottom: 4mm;
+}
+
+.cover-tag {
+  font-size: 10pt;
+  font-weight: 600;
+  letter-spacing: 1.8pt;
+  color: #1f5f57;
+}
+
+.cover-tag-en {
+  font-size: 7.6pt;
+  letter-spacing: 1.4pt;
+  color: #7a8c88;
+}
+
+.cover-main {
+  position: relative;
+  z-index: 1;
+  margin-top: 34mm;
+  flex: 1 1 auto;
+}
+
+.cover-kicker {
+  font-size: 11.5pt;
+  letter-spacing: 0.6pt;
+  color: #9a5a22;
+  font-weight: 600;
+  margin-bottom: 5mm;
+}
+
+.cover-title {
+  font-size: 43pt;
+  line-height: 1.24;
+  font-weight: 800;
+  letter-spacing: 1.2pt;
+  color: #123c36;
+  margin: 0 0 6mm;
+  border: none;
+  padding: 0;
+  string-set: none;
+}
+
+.cover-sub {
+  font-size: 13pt;
+  line-height: 1.65;
+  color: #2f5751;
+  font-weight: 500;
+  max-width: 150mm;
+}
+
+.cover-rule {
+  width: 34mm;
+  height: 1.3mm;
+  background: #c07a3e;
+  margin: 8mm 0 7mm;
+  border-radius: 0.6mm;
+}
+
+.cover-desc {
+  font-size: 10.8pt;
+  line-height: 1.9;
+  color: #364b47;
+  max-width: 150mm;
+  text-indent: 0;
+  margin: 0 0 8mm;
+}
+
+.cover-pills {
+  display: flex;
+  gap: 2.6mm;
+  flex-wrap: wrap;
+}
+
+.cover-pills span {
+  font-size: 9.4pt;
+  color: #1f5f57;
+  background: #eaf4f1;
+  border: 0.5pt solid #c3dbd5;
+  border-radius: 6mm;
+  padding: 0.9mm 4mm;
+  letter-spacing: 0.3pt;
+}
+
+.cover-meta {
+  position: relative;
+  z-index: 1;
+  border-top: 0.8pt solid #2f5e57;
+  border-bottom: 0.5pt solid #b9cbc6;
+  padding: 4.6mm 0 4.2mm;
+  font-size: 9.6pt;
+  line-height: 1.95;
+  color: #334743;
+}
+
+.cover-meta b {
+  display: inline-block;
+  width: 20mm;
+  color: #1f5f57;
+  font-weight: 700;
+  letter-spacing: 0.5pt;
+}
+
+.cover-foot {
+  position: relative;
+  z-index: 1;
+  margin-top: 4.2mm;
+  font-size: 8.4pt;
+  color: #6b7e7a;
+  letter-spacing: 0.2pt;
+}
+
+.cover-foot code {
+  background: #edf4f2;
+  color: #235850;
+  border: none;
+}
+
+/* ---------------------------------------------------------- 目录页 */
+.toc-page {
+  page: toc;
+  break-before: page;
+}
+
+.toc-kicker {
+  font-size: 8.6pt;
+  letter-spacing: 2.2pt;
+  color: #9a5a22;
+  font-weight: 600;
+  margin-bottom: 1.8mm;
+}
+
+.toc-title {
+  font-size: 22pt;
+  font-weight: 800;
+  color: #123c36;
+  margin: 0 0 3.4mm;
+  padding-bottom: 2.6mm;
+  border-bottom: 1.2pt solid #2f5e57;
+  letter-spacing: 1pt;
+  string-set: none;
+}
+
+.toc-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.toc-list li {
+  margin: 0;
+  padding: 0;
+  line-height: 1.42;
+}
+
+.toc-list a {
+  display: flex;
+  align-items: baseline;
+  gap: 2mm;
+  color: #1c2a28;
+  text-align: left;
+}
+
+.toc-list a::after {
+  content: target-counter(attr(href), page);
+  margin-left: auto;
+  flex: 0 0 auto;
+  font-family: "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  font-variant-numeric: tabular-nums;
+  color: #1f5f57;
+}
+
+.toc-l1 {
+  margin-top: 2.2mm !important;
+  font-size: 11.5pt;
+  font-weight: 700;
+}
+
+.toc-l1 a {
+  color: #123c36;
+  border-bottom: 0.5pt solid #c9d9d5;
+  padding-bottom: 1.0mm;
+}
+
+.toc-l1 a::after {
+  color: #9a5a22;
+}
+
+.toc-l2 {
+  font-size: 10.1pt;
+  margin-top: 0.15mm !important;
+  padding-left: 6mm;
+}
+
+.toc-l2 a {
+  color: #334743;
+}
+
+.toc-l2 a::after {
+  color: #5f716e;
+}
+
+/* ---------------------------------------------------------- 章节标题 */
+h1,
+h2,
+h3 {
+  font-family: "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  text-align: left;
+  break-after: avoid;
+  page-break-after: avoid;
+}
+
+h1 {
+  break-before: page;
+  string-set: chapter content(text);
+  font-size: 19pt;
+  font-weight: 800;
+  line-height: 1.35;
+  color: #123c36;
+  letter-spacing: 0.3pt;
+  margin: 0 0 4.6mm;
+  padding-bottom: 2.6mm;
+  border-bottom: 1.3pt solid #2f5e57;
+}
+
+h1::before {
+  content: "";
+  display: inline-block;
+  width: 3.2mm;
+  height: 3.2mm;
+  background: #c07a3e;
+  border-radius: 0.5mm;
+  margin-right: 2.6mm;
+  vertical-align: 0.1em;
+}
+
+h2 {
+  font-size: 14.2pt;
+  font-weight: 700;
+  line-height: 1.4;
+  color: #17443d;
+  margin: 5.2mm 0 2.4mm;
+}
+
+h2::before {
+  content: "";
+  display: inline-block;
+  width: 1.1mm;
+  height: 4.3mm;
+  background: #2f6f65;
+  border-radius: 0.4mm;
+  margin-right: 2.1mm;
+  vertical-align: -0.55mm;
+}
+
+h3 {
+  font-size: 11.9pt;
+  font-weight: 700;
+  color: #1e5149;
+  margin: 3.8mm 0 1.8mm;
+}
+
+/* 章节导语 */
+.lead {
+  background: #f1f7f5;
+  border-left: 2.8pt solid #2f6f65;
+  border-radius: 0 2mm 2mm 0;
+  padding: 2.6mm 4mm 1.3mm;
+  margin: 0 0 4mm;
+  font-size: 10.8pt;
+  line-height: 1.8;
+  break-inside: avoid;
+}
+
+.lead p {
+  margin: 0 0 1.4mm;
+  text-indent: 0;
+}
+
+.lead p:last-child {
+  margin-bottom: 0;
+}
+
+/* ---------------------------------------------------------- 公式块 */
+math {
+  font-size: 1.06em;
+}
+
+.eq-block {
+  display: flex;
+  align-items: center;
+  gap: 2mm;
+  background: #f4f9f7;
+  border: 0.5pt solid #d3e2de;
+  border-left: 2.4pt solid #2f6f65;
+  border-radius: 1.6mm;
+  padding: 2.2mm 3mm 2.2mm 3.4mm;
+  margin: 2.3mm 0 2.7mm;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.eq-body {
+  flex: 1 1 auto;
+  min-width: 0;
+  text-align: center;
+}
+
+.eq-block math[display="block"] {
+  display: block;
+  margin: 0 auto !important;
+  overflow: visible;
+}
+
+.eq-num {
+  flex: 0 0 auto;
+  font-family: "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  font-size: 9.4pt;
+  font-weight: 600;
+  color: #9a5a22;
+  white-space: nowrap;
+  padding-left: 1mm;
+}
+
+.callout .eq-block {
+  background: #ffffff;
+  margin: 2mm 0 2.4mm;
+}
+
+/* ---------------------------------------------------------- 提示框 */
+.callout {
+  border: 0.5pt solid #c9dcd7;
+  border-left: 2.8pt solid #2f6f65;
+  border-radius: 1.8mm;
+  background: #f2f8f6;
+  padding: 2.4mm 3.8mm 1.5mm 4mm;
+  margin: 2.4mm 0 3.2mm;
+  font-size: 10.5pt;
+  line-height: 1.74;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.callout p {
+  margin: 0 0 1.4mm;
+}
+
+.callout p:last-child {
+  margin-bottom: 0;
+}
+
+.callout ul,
+.callout ol {
+  margin: 0.6mm 0 1.8mm;
+  padding-left: 5.6mm;
+}
+
+.callout li {
+  margin: 0.5mm 0;
+  line-height: 1.72;
+}
+
+.callout > p:first-child {
+  color: #17443d;
+}
+
+.callout > p:first-child strong:first-child {
+  display: inline-block;
+  font-size: 9pt;
+  letter-spacing: 0.6pt;
+  color: #ffffff;
+  background: #2f6f65;
+  border-radius: 1mm;
+  padding: 0.2mm 1.8mm;
+  margin-right: 1.6mm;
+  vertical-align: 0.08em;
+}
+
+.callout.intuition {
+  background: #f1f8f6;
+  border-color: #c5dcd6;
+  border-left-color: #1f6f66;
+}
+
+.callout.pitfall {
+  background: #fdf6f0;
+  border-color: #ecd3c1;
+  border-left-color: #c07a3e;
+}
+
+.callout.pitfall > p:first-child strong:first-child {
+  background: #b8702f;
+}
+
+.callout.summary {
+  background: #f5f6fb;
+  border-color: #d4d9ea;
+  border-left-color: #566a9e;
+}
+
+.callout.summary > p:first-child strong:first-child {
+  background: #566a9e;
+}
+
+.callout.check {
+  background: #fbf9f3;
+  border-color: #e5dcc4;
+  border-left-color: #9a7b34;
+}
+
+.callout.check > p:first-child strong:first-child {
+  background: #9a7b34;
+}
+
+/* ---------------------------------------------------------- 代码块 */
+code,
+pre,
+kbd,
+samp {
+  font-family: Consolas, "Cascadia Mono", "Microsoft YaHei", "Courier New", monospace;
+}
+
+code {
+  font-size: 0.9em;
+  color: #174a43;
+  background: #edf4f2;
+  padding: 0.1em 0.32em;
+  border-radius: 0.9mm;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+}
+
+.code-label {
+  display: inline-block;
+  font-family: Consolas, "Microsoft YaHei", monospace;
+  font-size: 8.4pt;
+  line-height: 1.5;
+  letter-spacing: 0.2pt;
+  color: #eaf5f2;
+  background: #2a5a53;
+  padding: 0.6mm 2.6mm;
+  border-radius: 1.4mm 1.4mm 0 0;
+  margin: 3mm 0 0;
+  break-after: avoid;
+  page-break-after: avoid;
+}
+
+.code-label + div.sourceCode {
+  margin-top: 0;
+}
+
+.code-label + div.sourceCode pre {
+  border-top-left-radius: 0;
+}
+
+div.sourceCode {
+  margin: 1.8mm 0 2.8mm;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+div.sourceCode pre {
+  margin: 0;
+  padding: 2.1mm 3.2mm 2.1mm 3.4mm;
+  background: #f6f9f8;
+  border: 0.5pt solid #d4e0dc;
+  border-radius: 1.6mm;
+  font-size: 8.75pt;
+  line-height: 1.58;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  tab-size: 4;
+  overflow: visible;
+}
+
+pre code {
+  background: transparent;
+  padding: 0;
+  border-radius: 0;
+  font-size: inherit;
+  color: #22322f;
+  white-space: inherit;
+  overflow-wrap: inherit;
+  word-break: inherit;
+}
+
+/* Pandoc tango 高亮类的自定义配色（与讲义墨绿 / 琥珀色系统一） */
+pre code span.co { color: #6b7f7b; font-style: normal; }
+pre code span.kw,
+pre code span.cf { color: #0d6b60; font-weight: 700; }
+pre code span.dt,
+pre code span.bu,
+pre code span.ex { color: #1d5b96; }
+pre code span.st,
+pre code span.ch,
+pre code span.ss { color: #9a4a1f; }
+pre code span.dv,
+pre code span.bn,
+pre code span.fl { color: #7b4a9c; }
+pre code span.fu,
+pre code span.va { color: #1a4f94; }
+pre code span.op,
+pre code span.pun { color: #334744; }
+pre code span.ot,
+pre code span.al { color: #22322f; }
+
+/* ---------------------------------------------------------- 图片与图注 */
+figure {
+  margin: 2.6mm 0 3.4mm;
+  text-align: center;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+figure img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
+  border: 0.5pt solid #dbe5e2;
+  border-radius: 1.6mm;
+}
+
+figcaption {
+  margin-top: 1.8mm;
+  font-size: 9.1pt;
+  line-height: 1.62;
+  color: #4b5f5b;
+  text-align: center;
+}
+
+figcaption strong {
+  color: #17443d;
+}
+
+.fig-narrow figure {
+  width: 112mm;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.fig-medium figure {
+  width: 150mm;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+figure.diagram {
+  background: #f8fbfa;
+  border: 0.5pt solid #d7e4e0;
+  border-radius: 2mm;
+  padding: 3mm 2.5mm 2mm;
+}
+
+figure.diagram svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0 auto;
+}
+
+/* ---------------------------------------------------------- 表格 */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 2mm 0 3mm;
+  font-size: 9.3pt;
+  line-height: 1.55;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+thead {
+  display: table-header-group;
+}
+
+tr {
+  break-inside: avoid;
+}
+
+th {
+  font-weight: 700;
+  color: #123c36;
+  text-align: left;
+  padding: 1.35mm 1.8mm;
+  border-top: 1.1pt solid #2f5e57;
+  border-bottom: 0.6pt solid #2f5e57;
+  background: #f1f7f5;
+  vertical-align: bottom;
+}
+
+td {
+  padding: 1.2mm 1.8mm;
+  border-bottom: 0.5pt solid #dbe5e2;
+  vertical-align: top;
+}
+
+tbody tr:nth-child(even) td {
+  background: #fafcfb;
+}
+
+td code,
+th code {
+  font-size: 0.92em;
+  background: #eef4f2;
+}
+
+table caption {
+  caption-side: top;
+  text-align: left;
+  font-size: 9.4pt;
+  font-weight: 700;
+  color: #17443d;
+  padding-bottom: 1.4mm;
+}
+
+/* 长表格允许跨页（用于速查表） */
+table.long {
+  break-inside: auto;
+  page-break-inside: auto;
+}
+
+/* ---------------------------------------------------------- 列表 */
+ul,
+ol {
+  margin: 0.8mm 0 2.8mm;
+  padding-left: 6.2mm;
+}
+
+li {
+  margin: 0.7mm 0;
+  line-height: 1.72;
+}
+
+li > p {
+  margin: 0 0 1.2mm;
+}
+
+li::marker {
+  color: #2f6f65;
+  font-weight: 600;
+}
+
+/* 步骤 / 对照列表 */
+.steps {
+  counter-reset: step;
+  list-style: none;
+  padding-left: 0;
+  margin: 2mm 0 3mm;
+}
+
+.steps > li {
+  position: relative;
+  padding-left: 9mm;
+  margin: 1.1mm 0;
+  min-height: 6mm;
+}
+
+.steps > li::before {
+  counter-increment: step;
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: 0.55mm;
+  width: 5.6mm;
+  height: 5.6mm;
+  line-height: 5.6mm;
+  text-align: center;
+  border-radius: 50%;
+  background: #2f6f65;
+  color: #ffffff;
+  font-size: 8.6pt;
+  font-weight: 700;
+}
+
+hr {
+  border: none;
+  border-top: 0.5pt solid #c9d5d2;
+  margin: 4mm 0;
+}
+
+/* 工具类 */
+.center {
+  text-align: center;
+  text-indent: 0;
+}
+
+.small {
+  font-size: 9.4pt;
+  color: #4b5f5b;
+}
+
+.tag {
+  display: inline-block;
+  font-size: 8.6pt;
+  font-weight: 700;
+  color: #1f5f57;
+  background: #e8f3f0;
+  border-radius: 1mm;
+  padding: 0 1.6mm;
+  margin-right: 1mm;
+}
+
+.page-break {
+  break-before: page;
+  page-break-before: always;
+}
+
+/* 长表格允许跨页（例如第 6 章避坑清单）；固定列宽，避免“正确做法”列被挤窄 */
+.table-long table {
+  break-inside: auto;
+  page-break-inside: auto;
+  table-layout: fixed;
+  font-size: 9.0pt;
+  line-height: 1.5;
+}
+
+.table-long th,
+.table-long td {
+  padding: 1.05mm 1.5mm;
+}
+
+.table-long th:nth-child(1),
+.table-long td:nth-child(1) {
+  width: 4.5%;
+}
+
+.table-long th:nth-child(2),
+.table-long td:nth-child(2) {
+  width: 31%;
+}
+
+.table-long th:nth-child(3),
+.table-long td:nth-child(3) {
+  width: 64.5%;
+}
+
+/* SVG 示意图直接以 <img> 嵌入时不加图片边框 */
+figure.diagram img {
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  width: 100%;
+}
+
+/* 紧跟在代码标签后的代码块，圆角与标签对齐 */
+.code-label + div.sourceCode {
+  break-inside: avoid;
+}
+
+
+/* ---------------------------------------------------------- 代码卡片（标签 + 代码块整体不跨页） */
+.code-card {
+  break-inside: avoid;
+  page-break-inside: avoid;
+  margin: 2.6mm 0 3.2mm;
+}
+
+.code-card.plain {
+  margin: 2.2mm 0 3mm;
+}
+
+.code-card .code-label {
+  margin: 0;
+}
+
+.code-card div.sourceCode {
+  margin: 0;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.code-card pre {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.code-card.plain div.sourceCode pre {
+  border-radius: 1.6mm;
+}
+
+/* 指定块从新页开始（避坑清单续表） */
+.pb-before {
+  break-before: page;
+  page-break-before: always;
+}

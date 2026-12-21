@@ -5,17 +5,16 @@ __pycache__/
 .venv/
 venv/
 
-# Local experiment artefacts (checkpoints / large outputs)
-experiments/**/*.pt
-experiments/**/*.pth
-experiments/**/*.ckpt
+# 数据集与模型权重（体积大，可本地重新下载 / 重新训练生成）
 data/
+outputs/*.pt
+outputs/*.pth
+*.pth
 
-# Build / preview caches
-scripts/.build/
-*.log
+# 文档构建中间产物
+docs/handout_src/.build/
 
-# OS / editor
+# OS / 编辑器
 .DS_Store
 Thumbs.db
 .idea/
