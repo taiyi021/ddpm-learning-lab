@@ -16,6 +16,10 @@
 - [x] Phase 5：生成 PDF 并填入全部真实结果、图与实验卡片
 - [x] Phase 6：PDF 校验（页数/书签/链接/越界/乱码/样张复查）与修复
 
+## Day 4 闭卷达标包（目标对齐 7 天计划第 4 天）
+
+见 [`day4/README.md`](day4/README.md)：只保留训练循环与采样循环的单文件实现 `day4/day4_minimal.py`、5 处挖空的默写练习 `day4/day4_fill_in.py`、17 道追问 `day4/oral_qa.md`。验收：闭卷写出两循环 + 4 个公式，并能解释前向加噪、噪声预测与反向生成。
+
 ## 实验结果总览
 
 统一控制：MNIST 28×28 灰度 `[-1,1]`、seed=42、T=1000、batch=128、lr=2e-4、AdamW（wd=1e-4，clip=1.0）、2500 steps；采样为 DDPM 祖先采样，固定噪声 seed=123、n=64、8×8 网格、每步裁剪 $\hat x_0\in[-1,1]$。
