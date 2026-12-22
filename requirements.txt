@@ -1,9 +1,14 @@
+# 基础依赖（运行训练 / 采样 / 消融）
 torch>=2.0
 torchvision>=0.15
 numpy>=1.24
 matplotlib>=3.7
 pillow>=9.0
 
-# 仅重建 PDF 讲义时需要（见 docs/handout_src/README.md）
+# Notebook 教学（PyCharm 专业版原生支持 .ipynb；社区版需要它来启动 Jupyter）
+jupyter>=1.0
+ipykernel>=6.0
+
+# 仅重建 PDF 讲义时需要（见 docs/handout_src 与 README）
 # pymupdf>=1.24
-# Node.js 22 + puppeteer-core + Microsoft Edge/Chrome
+# Node.js 18+、puppeteer-core、Microsoft Edge 或 Chrome

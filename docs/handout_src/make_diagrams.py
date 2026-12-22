@@ -227,8 +227,155 @@ def make_unet() -> None:
     (OUT / "unet.svg").write_text("\n".join(svg), encoding="utf-8")
 
 
+# =====================================================================
+# 3. 消融实验设计总览
+# =====================================================================
+def make_ablation_design() -> None:
+    W, H = 880, 372
+    colors = [AMBER, "#3d6fa3", "#8a5aa8", "#4f8a5b", "#b05a6a"]
+    svg = [
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}">',
+        "<defs>",
+        f'<marker id="abArr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="{MUTED}"/></marker>',
+        "</defs>",
+        rich("消融设计：固定一个基线，每次只改一个因素，观察“改了什么 → 结果怎么变”", 20, 22, 13.5, DARK, 700),
+    ]
+    # 基线
+    svg.append(f'<rect x="180" y="34" width="520" height="56" rx="12" fill="#eef6f4" stroke="#9ec4bb" stroke-width="1.3"/>')
+    svg.append(rich("消融基线 baseline_8ep：8 epoch = 3,744 步，seed=42，batch=128", 440, 56, 12.4, DARK, 700, "middle"))
+    svg.append(rich("ε 预测 · 线性 β · 随机反向 · 1000 步 · 采样 64 张（seed=123）", 440, 76, 10.4, "#355e58", 500, "middle"))
+
+    cards = [
+        ("① 时间步条件", ["有 time embedding", "vs 去掉 time embedding", "（t 完全不进入网络）", "use_time_embedding"], "重新训练"),
+        ("② 噪声调度", ["线性 β（1e-4 → 0.02）", "vs 余弦 schedule", "cosine_s = 0.008", "schedule"], "重新训练"),
+        ("③ 反向采样噪声", ["随机反向（基线）", "vs 确定性（每步 z≡0）", "vs 末步错误加噪*", "reverse_mode"], "仅采样"),
+        ("④ 采样步数", ["1000 步（基线）", "vs 200 步", "vs 50 步（均匀跳步）", "num_sampling_steps"], "仅采样"),
+        ("⑤ 预测目标", ["预测噪声 ε（基线）", "vs 预测干净图 x_{0}", "（裁剪到 [-1,1]）", "prediction_type"], "重新训练"),
+    ]
+    w, top, bottom = 160, 138, 318
+    xs = [18, 188, 358, 528, 698]
+    for i, (title, lines, badge) in enumerate(cards):
+        x = xs[i]
+        c = colors[i]
+        cx = x + w / 2
+        sx = min(max(cx, 205), 675)
+        svg.append(f'<path d="M {sx},90 C {sx},116 {cx},108 {cx},136" fill="none" stroke="{MUTED}" stroke-width="1.3" marker-end="url(#abArr)" opacity="0.75"/>')
+        svg.append(f'<rect x="{x}" y="{top}" width="{w}" height="{bottom - top}" rx="11" fill="#ffffff" stroke="#cfdcd8" stroke-width="1.1"/>')
+        svg.append(f'<path d="M {x + 11},{top} H {x + w - 11} Q {x + w},{top} {x + w},{top + 11} V {top + 34} H {x} V {top + 11} Q {x},{top} {x + 11},{top} Z" fill="{c}" opacity="0.13"/>')
+        svg.append(f'<circle cx="{x + 18}" cy="{top + 17}" r="7.2" fill="{c}"/>')
+        svg.append(f'<text x="{x + 18}" y="{top + 21}" text-anchor="middle" font-family="{FONT}" font-size="9.2" font-weight="700" fill="#ffffff">{i + 1}</text>')
+        svg.append(f'<text x="{x + 31}" y="{top + 21.5}" font-family="{FONT}" font-size="11.3" font-weight="700" fill="{DARK}">{html.escape(title)}</text>')
+        for k, ln in enumerate(lines):
+            y = top + 56 + k * 19
+            svg.append(rich(ln, x + 12, y, 10.2, INK if k < 3 else MUTED, 600 if k == 0 else 400, "start"))
+        # badge
+        badge_color = AMBER if badge == "重新训练" else "#4f7a58"
+        svg.append(f'<rect x="{x + 10}" y="{bottom - 28}" width="{w - 20}" height="19" rx="9.5" fill="{badge_color}" opacity="0.13"/>')
+        svg.append(f'<text x="{cx}" y="{bottom - 14.6}" text-anchor="middle" font-family="{FONT}" font-size="9.8" font-weight="700" fill="{badge_color}">{badge}{"（新权重）" if badge == "重新训练" else "（沿用基线权重）"}</text>')
+    svg.append(rich("每次只改一个因素：训练型实验统一 seed=42 / batch=128 / 8 epoch；采样型实验不重训，复用 baseline_8ep 的权重，只改采样设置。", 440, 340, 10.4, MUTED, 400, "middle"))
+    svg.append(rich("*“末步错误加噪” = 故意在 t=0 使用 alpha_bar[-1] 的负索引写法（见 6.3 节），用来反证“最后一步不能加噪声”。", 440, 358, 10.2, MUTED, 400, "middle"))
+    svg.append("</svg>")
+    (OUT / "ablation_design.svg").write_text("\n".join(svg), encoding="utf-8")
+
+
+# =====================================================================
+# 4. AI 协作工作流
+# =====================================================================
+def make_ai_workflow() -> None:
+    W, H = 880, 300
+    svg = [
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}">',
+        "<defs>",
+        f'<marker id="aiArr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="{TEAL}"/></marker>',
+        f'<marker id="aiArrLoop" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="{AMBER}"/></marker>',
+        "</defs>",
+        rich("和 AI 协作写 DDPM 项目的五步循环：你负责“想清楚 + 审核心”，AI 负责“写得多、改得快”", 20, 22, 13.2, DARK, 700),
+    ]
+    steps = [
+        ("说清需求", ["目标 + 数学公式", "输入输出 + 张量形状", "接口 / 文件 / 标记要求"]),
+        ("AI 生成或修改", ["外围工程整块生成", "核心只让它补局部", "先要方案再要代码"]),
+        ("你审 diff", ["只看核心那几行", "对照 5 个审查点*", "目标 / 形状 / 索引"]),
+        ("跑自检与实验", ["tests/test_ddpm.py", "单 batch 过拟合", "真实命令 + 看输出"]),
+        ("对照结果迭代", ["图 / loss / 指标", "错了带报错回第 1 步", "对了写下结论"]),
+    ]
+    w, y, h = 150, 42, 86
+    xs = [25, 195, 365, 535, 705]
+    for i, (title, lines) in enumerate(steps):
+        x = xs[i]
+        c = TEAL if i != 2 else AMBER
+        svg.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="11" fill="#ffffff" stroke="#c9dcd7" stroke-width="1.15"/>')
+        svg.append(f'<circle cx="{x + 19}" cy="{y + 19}" r="9" fill="{c}"/>')
+        svg.append(f'<text x="{x + 19}" y="{y + 23.5}" text-anchor="middle" font-family="{FONT}" font-size="10.5" font-weight="700" fill="#ffffff">{i + 1}</text>')
+        svg.append(f'<text x="{x + 34}" y="{y + 23.5}" font-family="{FONT}" font-size="11.6" font-weight="700" fill="{DARK}">{html.escape(title)}</text>')
+        for k, ln in enumerate(lines):
+            svg.append(f'<text x="{x + w / 2}" y="{y + 46 + k * 14.5}" text-anchor="middle" font-family="{FONT}" font-size="9.4" fill="{MUTED}">{html.escape(ln)}</text>')
+        if i < 4:
+            ax1, ax2, ay = x + w + 3, xs[i + 1] - 3, y + h / 2
+            svg.append(f'<line x1="{ax1}" y1="{ay}" x2="{ax2 - 1}" y2="{ay}" stroke="{TEAL}" stroke-width="2" marker-end="url(#aiArr)"/>')
+    # 回环箭头
+    svg.append(f'<path d="M 780,{y + h + 2} L 780,140 L 100,140 L 100,{y + h + 4}" fill="none" stroke="{AMBER}" stroke-width="1.7" stroke-dasharray="5 4" marker-end="url(#aiArrLoop)"/>')
+    svg.append(f'<rect x="238" y="130" width="404" height="20" rx="6" fill="#ffffff"/>')
+    svg.append(rich("发现不对 → 带着报错 / 代码片段 / 期望结果回到第 1 步，而不是整段盲复制", 440, 144, 10.4, AMBER, 700, "middle"))
+
+    # 分工双轨
+    svg.append(f'<rect x="25" y="166" width="830" height="46" rx="10" fill="#eef6f4" stroke="#c5dcd6" stroke-width="1"/>')
+    svg.append(f'<rect x="37" y="178" width="84" height="22" rx="11" fill="{TEAL}"/>')
+    svg.append(f'<text x="79" y="193.5" text-anchor="middle" font-family="{FONT}" font-size="10.6" font-weight="700" fill="#ffffff">AI 主做</text>')
+    svg.append(rich("外围工程：数据加载、随机种子、日志、指标、画图、汇总表、样板代码、解释报错、批量改动", 134, 193.5, 11.2, DARK, 500, "start"))
+
+    svg.append(f'<rect x="25" y="224" width="830" height="52" rx="10" fill="#fdf6ef" stroke="#e6cfb9" stroke-width="1"/>')
+    svg.append(f'<rect x="37" y="239" width="84" height="22" rx="11" fill="{AMBER}"/>')
+    svg.append(f'<text x="79" y="254.5" text-anchor="middle" font-family="{FONT}" font-size="10.6" font-weight="700" fill="#ffffff">你必须</text>')
+    svg.append(rich("核心公式与循环：先自己写 → 再对照 AI 的 diff 查错 → 能合上资料默写；结果是否合理由你判断", 134, 249, 11.2, "#6f4520", 600, "start"))
+    svg.append(f'<text x="134" y="268" font-family="{FONT}" font-size="9.8" fill="#8a6a4a">* 五个审查点：随机种子 · 张量形状与广播 · 时间步下标范围 · 训练/采样噪声尺度 · 最后一步是否加噪</text>')
+    svg.append("</svg>")
+    (OUT / "ai_workflow.svg").write_text("\n".join(svg), encoding="utf-8")
+
+
+# =====================================================================
+# 5. PyCharm 跑通路线图
+# =====================================================================
+def make_pycharm_roadmap() -> None:
+    W, H = 880, 196
+    svg = [
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}">',
+        "<defs>",
+        f'<marker id="pcArr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="{TEAL}"/></marker>',
+        "</defs>",
+        rich("从零到跑通：六步路线（详细操作、报错排查见第 2 章）", 20, 22, 13.4, DARK, 700),
+    ]
+    steps = [
+        ("① 准备项目", ["git clone（或解压）", "PyCharm 打开文件夹"]),
+        ("② 选解释器", ["venv 或 conda 环境", "配置 Python 解释器"]),
+        ("③ 装依赖", ["打开 Terminal", "pip install -r ..."]),
+        ("④ 跑基础实验", ["右键运行 main.py", "或 src/train.py"]),
+        ("⑤ 看结果", ["看 outputs/baseline/", "图片 + 指标 JSON"]),
+        ("⑥ Notebook 与消融", ["打开教学 Notebook", "跑 src/ablation.py"]),
+    ]
+    w, y, h = 128, 40, 84
+    xs = [28, 167, 306, 445, 584, 723]
+    for i, (title, lines) in enumerate(steps):
+        x = xs[i]
+        svg.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="10" fill="#f7faf9" stroke="#c3d5d0" stroke-width="1.1"/>')
+        svg.append(f'<circle cx="{x + 17}" cy="{y + 16}" r="8" fill="{TEAL}"/>')
+        svg.append(f'<text x="{x + 17}" y="{y + 20}" text-anchor="middle" font-family="{FONT}" font-size="9.6" font-weight="700" fill="#ffffff">{i + 1}</text>')
+        svg.append(f'<text x="{x + 30}" y="{y + 20.5}" font-family="{FONT}" font-size="11.2" font-weight="700" fill="{DARK}">{html.escape(title)}</text>')
+        svg.append(f'<text x="{x + w / 2}" y="{y + 46}" text-anchor="middle" font-family="{FONT}" font-size="9.4" fill="{MUTED}">{html.escape(lines[0])}</text>')
+        svg.append(f'<text x="{x + w / 2}" y="{y + 63}" text-anchor="middle" font-family="{FONT}" font-size="9.4" fill="{MUTED}">{html.escape(lines[1])}</text>')
+        if i < 5:
+            ax1, ax2, ay = x + w + 2, xs[i + 1] - 3, y + h / 2
+            svg.append(f'<line x1="{ax1}" y1="{ay}" x2="{ax2}" y2="{ay}" stroke="{TEAL}" stroke-width="1.8" marker-end="url(#pcArr)"/>')
+    svg.append(f'<rect x="28" y="142" width="824" height="38" rx="9" fill="#fdf6ef" stroke="#e6cfb9" stroke-width="1"/>')
+    svg.append(rich("全程都在 PyCharm 里：.py 文件右键 Run；.ipynb 专业版直接双击打开选内核，社区版在 Terminal 运行 jupyter notebook 用浏览器打开（第 2.4 节）", 440, 165.5, 10.6, "#6f4520", 500, "middle"))
+    svg.append("</svg>")
+    (OUT / "pycharm_roadmap.svg").write_text("\n".join(svg), encoding="utf-8")
+
+
 if __name__ == "__main__":
     make_overview()
     make_unet()
-    print("wrote", OUT / "overview.svg")
-    print("wrote", OUT / "unet.svg")
+    make_ablation_design()
+    make_ai_workflow()
+    make_pycharm_roadmap()
+    for name in ("overview.svg", "unet.svg", "ablation_design.svg", "ai_workflow.svg", "pycharm_roadmap.svg"):
+        print("wrote", OUT / name)

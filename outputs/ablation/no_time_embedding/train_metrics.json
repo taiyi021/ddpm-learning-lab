@@ -1,0 +1,136 @@
+{
+  "experiment": "no_time_embedding",
+  "label": "去掉时间步嵌入（t 完全不进入网络）",
+  "prediction_type": "epsilon",
+  "schedule": "linear",
+  "use_time_embedding": false,
+  "config": {
+    "name": "no_time_embedding",
+    "seed": 42,
+    "device": "auto",
+    "data_dir": "data",
+    "output_dir": "outputs/ablation/no_time_embedding",
+    "diffusion": {
+      "num_timesteps": 1000,
+      "schedule": "linear",
+      "beta_start": 0.0001,
+      "beta_end": 0.02,
+      "cosine_s": 0.008
+    },
+    "model": {
+      "in_channels": 1,
+      "out_channels": 1,
+      "base_channels": 48,
+      "time_dim": 192,
+      "use_time_embedding": false,
+      "prediction_type": "epsilon"
+    },
+    "train": {
+      "batch_size": 128,
+      "epochs": 8,
+      "learning_rate": 0.0002,
+      "weight_decay": 0.0001,
+      "grad_clip_norm": 1.0,
+      "log_every": 100,
+      "num_workers": 0,
+      "save_snapshots": false,
+      "snapshot_samples": 8,
+      "snapshot_seed": 777
+    },
+    "sample": {
+      "num_samples": 64,
+      "grid_rows": 8,
+      "grid_cols": 8,
+      "seed": 123,
+      "num_sampling_steps": 1000,
+      "reverse_mode": "stochastic",
+      "progress_samples": 4,
+      "progress_seed": 321,
+      "progress_record_steps": [
+        999,
+        900,
+        750,
+        550,
+        350,
+        150,
+        50
+      ]
+    },
+    "visual": {
+      "forward_image_index": 0,
+      "forward_timesteps": [
+        0,
+        100,
+        250,
+        400,
+        550,
+        700,
+        850,
+        999
+      ],
+      "forward_noise_seed": 7
+    },
+    "evaluation": {
+      "num_images": 256,
+      "seed": 999
+    },
+    "is_ablation": true,
+    "group": "time_embedding",
+    "group_label": "① 时间步条件",
+    "label": "去掉时间步嵌入（t 完全不进入网络）",
+    "changed": "model.use_time_embedding: true → false",
+    "train_experiment": true,
+    "base_checkpoint": "baseline_8ep"
+  },
+  "environment": {
+    "python": "3.9.25",
+    "torch": "2.8.0+cu128",
+    "cuda": "12.8",
+    "device": "cuda",
+    "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU"
+  },
+  "model": {
+    "name": "TinyUNet",
+    "params_total": 2001025,
+    "base_channels": 48,
+    "time_dim": 192,
+    "use_time_embedding": false
+  },
+  "data": {
+    "name": "MNIST",
+    "train_size": 60000,
+    "batch_size": 128,
+    "steps_per_epoch": 468
+  },
+  "training": {
+    "epochs": 8,
+    "global_steps": 3744,
+    "elapsed_sec": 292.14,
+    "sec_per_step": 0.078,
+    "optimizer": "AdamW",
+    "learning_rate": 0.0002,
+    "weight_decay": 0.0001,
+    "grad_clip_norm": 1.0
+  },
+  "loss": {
+    "target": "epsilon",
+    "initial_mean": 0.36656401976943015,
+    "initial_window_steps": 20,
+    "final_mean": 0.025758389867842197,
+    "final_window_steps": 100,
+    "min_step_loss": 0.017429260537028313,
+    "min_step_loss_at_step": 2345,
+    "drop_percent": 92.97,
+    "final_step_loss": 0.021368566900491714,
+    "epoch_means": [
+      0.06664604934441865,
+      0.034765118876328834,
+      0.030698470946433198,
+      0.028749827566182513,
+      0.02783176751855092,
+      0.027033327390145287,
+      0.026584916163044862,
+      0.02609629800511349
+    ]
+  }
+}

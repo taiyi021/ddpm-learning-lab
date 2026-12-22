@@ -4,11 +4,12 @@ __pycache__/
 *.egg-info/
 .venv/
 venv/
+.ipynb_checkpoints/
 
 # 数据集与模型权重（体积大，可本地重新下载 / 重新训练生成）
 data/
-outputs/*.pt
-outputs/*.pth
+outputs/**/*.pt
+outputs/**/*.pth
 *.pth
 
 # 文档构建中间产物

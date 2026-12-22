@@ -1,0 +1,26 @@
+{
+  "experiment": "predict_x0",
+  "label": "预测 x₀ 替代预测 ε",
+  "changed": "model.prediction_type: epsilon → x0",
+  "num_samples": 64,
+  "grid": [
+    8,
+    8
+  ],
+  "seed": 123,
+  "num_sampling_steps_requested": 1000,
+  "num_sampling_steps_used": 1000,
+  "reverse_mode": "stochastic",
+  "prediction_type": "x0",
+  "sampling_seconds": 10.829,
+  "ms_per_reverse_step": 10.83,
+  "pixel_mean_01": 0.10348673909902573,
+  "pixel_std_01": 0.275138258934021,
+  "contrast_mean_std_01": 0.26655489206314087,
+  "sharpness_mean_abs_laplacian": 0.20363204181194305,
+  "saturation_ratio": 0.8845065369897959,
+  "diversity_mean_pairwise_l2": 9.38010025024414,
+  "low_contrast_tiles_std_lt_0.10": 0,
+  "per_image_std_min": 0.16516175866127014,
+  "per_image_std_mean": 0.26655489206314087
+}

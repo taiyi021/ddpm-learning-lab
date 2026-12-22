@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 196" width="880" height="196">
+<defs>
+<marker id="pcArr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f6f66"/></marker>
+</defs>
+<text x="20.0" y="22.0" font-family="Noto Sans SC, Microsoft YaHei, PingFang SC, sans-serif" font-weight="700" fill="#143f39" text-anchor="start"><tspan dy="-0.00" font-size="13.4">从零到跑通：六步路线（详细操作、报错排查见第 2 章）</tspan></text>
+<rect x="28" y="40" width="128" height="84" rx="10" fill="#f7faf9" stroke="#c3d5d0" stroke-width="1.1"/>
+<circle cx="45" cy="56" r="8" fill="#1f6f66"/>
+<text x="45" y="60" text-anchor="middle" font-family="Noto Sans SC, Microsoft YaHei, PingFang SC, sans-serif" font-size="9.6" font-weight="700" fill="#ffffff">1</text>
+<text x="58" y="60.5" font-family="Noto Sans SC, Microsoft YaHei, PingFang SC, sans-serif" font-size="11.2" font-weight="700" fill="#143f39">① 准备项目</text>
+<text x="92.0" y="86" text-anchor="middle" font-family="Noto Sans SC, Microsoft YaHei, PingFang SC, sans-serif" font-size="9.4" fill="#5f716e">git clone（或解压）</text>
+<text x="92.0" y="103" text-anchor="middle" font-family="Noto Sans SC, Microsoft YaHei, PingFang SC, sans-serif" font-size="9.4" fill="#5f716e">PyCharm 打开文件夹</text>
+<line x1="158" y1="82.0" x2="164" y2="82.0" stroke="#1f6f66" stroke-width="1.8" marker-end="url(#pcArr)"/>
+<rect x="167" y="40" width="128" height="84" rx="10" fill="#f7faf9" stroke="#c3d5d0" stroke-width="1.1"/>
+<circle cx="184" cy="56" r="8" fill="#1f6f66"/>
+<text x="184" y="60" text-anchor="middle" font-family="Noto Sans SC, Microsoft YaHei, PingFang SC, sans-serif" font-size="9.6" font-weight="700" fill="#ffffff">2</text>
+<text x="197" y="60.5" font-family="Noto Sans SC, Microsoft YaHei, PingFang SC, sans-serif" font-size="11.2" font-weight="700" fill="#143f39">② 选解释器</text>
+<text x="231.0" y="86" text-anchor="middle" font-family="Noto Sans SC, Microsoft YaHei, PingFang SC, sans-serif" font-size="9.4" fill="#5f716e">venv 或 conda 环境</text>
+<text x="231.0" y="103" text-anchor="middle" font-family="Noto Sans SC, Microsoft YaHei, PingFang SC, sans-serif" font-size="9.4" fill="#5f716e">配置 Python 解释器</text>
+<line x1="297" y1="82.0" x2="303" y2="82.0" stroke="#1f6f66" stroke-width="1.8" marker-end="url(#pcArr)"/>
+<rect x="306" y="40" width="128" height="84" rx="10" fill="#f7faf9" stroke="#c3d5d0" stroke-width="1.1"/>
+<circle cx="323" cy="56" r="8" fill="#1f6f66"/>
+<text x="323" y="60" text-anchor="middle" font-family="Noto Sans SC, Microsoft YaHei, PingFang SC, sans-serif" font-size="9.6" font-weight="700" fill="#ffffff">3</text>
+<text x="336" y="60.5" font-family="Noto Sans SC, Microsoft YaHei, PingFang SC, sans-serif" font-size="11.2" font-weight="700" fill="#143f39">③ 装依赖</text>
+<text x="370.0" y="86" text-anchor="middle" font-family="Noto Sans SC, Microsoft YaHei, PingFang SC, sans-serif" font-size="9.4" fill="#5f716e">打开 Terminal</text>
+<text x="370.0" y="103" text-anchor="middle" font-family="Noto Sans SC, Microsoft YaHei, PingFang SC, sans-serif" font-size="9.4" fill="#5f716e">pip install -r ...</text>
+<line x1="436" y1="82.0" x2="442" y2="82.0" stroke="#1f6f66" stroke-width="1.8" marker-end="url(#pcArr)"/>
+<rect x="445" y="40" width="128" height="84" rx="10" fill="#f7faf9" stroke="#c3d5d0" stroke-width="1.1"/>
+<circle cx="462" cy="56" r="8" fill="#1f6f66"/>
+<text x="462" y="60" text-anchor="middle" font-family="Noto Sans SC, Microsoft YaHei, PingFang SC, sans-serif" font-size="9.6" font-weight="700" fill="#ffffff">4</text>
+<text x="475" y="60.5" font-family="Noto Sans SC, Microsoft YaHei, PingFang SC, sans-serif" font-size="11.2" font-weight="700" fill="#143f39">④ 跑基础实验</text>
+<text x="509.0" y="86" text-anchor="middle" font-family="Noto Sans SC, Microsoft YaHei, PingFang SC, sans-serif" font-size="9.4" fill="#5f716e">右键运行 main.py</text>
+<text x="509.0" y="103" text-anchor="middle" font-family="Noto Sans SC, Microsoft YaHei, PingFang SC, sans-serif" font-size="9.4" fill="#5f716e">或 src/train.py</text>
+<line x1="575" y1="82.0" x2="581" y2="82.0" stroke="#1f6f66" stroke-width="1.8" marker-end="url(#pcArr)"/>
+<rect x="584" y="40" width="128" height="84" rx="10" fill="#f7faf9" stroke="#c3d5d0" stroke-width="1.1"/>
+<circle cx="601" cy="56" r="8" fill="#1f6f66"/>
+<text x="601" y="60" text-anchor="middle" font-family="Noto Sans SC, Microsoft YaHei, PingFang SC, sans-serif" font-size="9.6" font-weight="700" fill="#ffffff">5</text>
+<text x="614" y="60.5" font-family="Noto Sans SC, Microsoft YaHei, PingFang SC, sans-serif" font-size="11.2" font-weight="700" fill="#143f39">⑤ 看结果</text>
+<text x="648.0" y="86" text-anchor="middle" font-family="Noto Sans SC, Microsoft YaHei, PingFang SC, sans-serif" font-size="9.4" fill="#5f716e">看 outputs/baseline/</text>
+<text x="648.0" y="103" text-anchor="middle" font-family="Noto Sans SC, Microsoft YaHei, PingFang SC, sans-serif" font-size="9.4" fill="#5f716e">图片 + 指标 JSON</text>
+<line x1="714" y1="82.0" x2="720" y2="82.0" stroke="#1f6f66" stroke-width="1.8" marker-end="url(#pcArr)"/>
+<rect x="723" y="40" width="128" height="84" rx="10" fill="#f7faf9" stroke="#c3d5d0" stroke-width="1.1"/>
+<circle cx="740" cy="56" r="8" fill="#1f6f66"/>
+<text x="740" y="60" text-anchor="middle" font-family="Noto Sans SC, Microsoft YaHei, PingFang SC, sans-serif" font-size="9.6" font-weight="700" fill="#ffffff">6</text>
+<text x="753" y="60.5" font-family="Noto Sans SC, Microsoft YaHei, PingFang SC, sans-serif" font-size="11.2" font-weight="700" fill="#143f39">⑥ Notebook 与消融</text>
+<text x="787.0" y="86" text-anchor="middle" font-family="Noto Sans SC, Microsoft YaHei, PingFang SC, sans-serif" font-size="9.4" fill="#5f716e">打开教学 Notebook</text>
+<text x="787.0" y="103" text-anchor="middle" font-family="Noto Sans SC, Microsoft YaHei, PingFang SC, sans-serif" font-size="9.4" fill="#5f716e">跑 src/ablation.py</text>
+<rect x="28" y="142" width="824" height="38" rx="9" fill="#fdf6ef" stroke="#e6cfb9" stroke-width="1"/>
+<text x="440.0" y="165.5" font-family="Noto Sans SC, Microsoft YaHei, PingFang SC, sans-serif" font-weight="500" fill="#6f4520" text-anchor="middle"><tspan dy="-0.00" font-size="10.6">全程都在 PyCharm 里：.py 文件右键 Run；.ipynb 专业版直接双击打开选内核，社区版在 Terminal 运行 jupyter notebook 用浏览器打开（第 2.4 节）</tspan></text>
+</svg>

@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /*
  * 用 Paged.js + 无头 Edge/Chrome 把 .build/handout.html 渲染成
- * docs/DDPM实验与讲义.pdf。
+ * docs/DDPM_实验与消融讲义.pdf。
  *
  * 用法：node docs/handout_src/render_pdf.js
  * 依赖：Node.js 18+、puppeteer-core（设置 PUPPETEER_CORE_PATH 或放在
@@ -14,7 +14,7 @@ const path = require('path');
 const SRC_DIR = __dirname;
 const REPO_ROOT = path.resolve(SRC_DIR, '..', '..');
 const BUILD = path.join(SRC_DIR, '.build');
-const OUT_PDF = path.join(REPO_ROOT, 'docs', 'DDPM实验与讲义.pdf');
+const OUT_PDF = path.join(REPO_ROOT, 'docs', 'DDPM_实验与消融讲义.pdf');
 
 function loadPuppeteer() {
   const candidates = [

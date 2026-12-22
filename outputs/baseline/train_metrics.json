@@ -1,19 +1,24 @@
 {
   "config": {
+    "name": "baseline",
     "seed": 42,
     "device": "auto",
     "data_dir": "data",
-    "output_dir": "outputs",
+    "output_dir": "outputs/baseline",
     "diffusion": {
       "num_timesteps": 1000,
+      "schedule": "linear",
       "beta_start": 0.0001,
-      "beta_end": 0.02
+      "beta_end": 0.02,
+      "cosine_s": 0.008
     },
     "model": {
       "in_channels": 1,
       "out_channels": 1,
       "base_channels": 48,
-      "time_dim": 192
+      "time_dim": 192,
+      "use_time_embedding": true,
+      "prediction_type": "epsilon"
     },
     "train": {
       "batch_size": 128,
@@ -22,7 +27,29 @@
       "weight_decay": 0.0001,
       "grad_clip_norm": 1.0,
       "log_every": 50,
-      "num_workers": 0
+      "num_workers": 0,
+      "save_snapshots": true,
+      "snapshot_samples": 8,
+      "snapshot_seed": 777
+    },
+    "sample": {
+      "num_samples": 64,
+      "grid_rows": 8,
+      "grid_cols": 8,
+      "seed": 123,
+      "num_sampling_steps": 1000,
+      "reverse_mode": "stochastic",
+      "progress_samples": 4,
+      "progress_seed": 321,
+      "progress_record_steps": [
+        999,
+        900,
+        750,
+        550,
+        350,
+        150,
+        50
+      ]
     },
     "visual": {
       "forward_image_index": 0,
@@ -37,25 +64,6 @@
         999
       ],
       "forward_noise_seed": 7
-    },
-    "sample": {
-      "num_samples": 64,
-      "grid_rows": 8,
-      "grid_cols": 8,
-      "seed": 123,
-      "progress_samples": 4,
-      "progress_seed": 321,
-      "progress_record_steps": [
-        999,
-        900,
-        750,
-        550,
-        350,
-        150,
-        50
-      ],
-      "snapshot_samples": 8,
-      "snapshot_seed": 777
     },
     "evaluation": {
       "num_images": 256,
@@ -73,7 +81,8 @@
     "name": "TinyUNet",
     "params_total": 2204833,
     "base_channels": 48,
-    "time_dim": 192
+    "time_dim": 192,
+    "use_time_embedding": true
   },
   "data": {
     "name": "MNIST",
@@ -117,6 +126,12 @@
       0.02321702624973642,
       0.023253954998734925,
       0.023001819572403517
-    ]
-  }
+    ],
+    "target": "epsilon"
+  },
+  "experiment": "baseline",
+  "label": "基础实验（ε / 线性 β / 随机反向 / 1000 步，16 epoch）",
+  "prediction_type": "epsilon",
+  "schedule": "linear",
+  "use_time_embedding": true
 }

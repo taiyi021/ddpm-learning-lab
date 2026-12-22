@@ -17,21 +17,14 @@ import fitz  # PyMuPDF
 
 SRC_DIR = Path(__file__).resolve().parent
 REPO_ROOT = SRC_DIR.parent.parent
-PDF = REPO_ROOT / "docs" / "DDPM实验与讲义.pdf"
+PDF = REPO_ROOT / "docs" / "DDPM_实验与消融讲义.pdf"
 OUT = SRC_DIR / ".build" / "pages"
 
 REQUIRED = [
-    "前向加噪",
-    "重参数化",
-    "噪声预测",
-    "时间步嵌入",
-    "训练循环",
-    "反向生成",
-    "后验",
-    "避坑",
-    "复现",
-    "实验目标",
-    "损失曲线",
+    "学习地图", "PyCharm", "专业版", "社区版", "jupyter notebook", "提示词",
+    "前向加噪", "重参数化", "时间步嵌入", "训练循环", "反向生成", "跳步",
+    "消融", "时间步条件", "噪声调度", "预测目标", "最后一步", "默写",
+    "常见错误", "自测", "学习时间",
 ]
 
 

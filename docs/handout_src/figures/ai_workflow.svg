@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 300" width="880" height="300">
+<defs>
+<marker id="aiArr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f6f66"/></marker>
+<marker id="aiArrLoop" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c07a3e"/></marker>
+</defs>
+<text x="20.0" y="22.0" font-family="Noto Sans SC, Microsoft YaHei, PingFang SC, sans-serif" font-weight="700" fill="#143f39" text-anchor="start"><tspan dy="-0.00" font-size="13.2">和 AI 协作写 DDPM 项目的五步循环：你负责“想清楚 + 审核心”，AI 负责“写得多、改得快”</tspan></text>
+<rect x="25" y="42" width="150" height="86" rx="11" fill="#ffffff" stroke="#c9dcd7" stroke-width="1.15"/>
+<circle cx="44" cy="61" r="9" fill="#1f6f66"/>
+<text x="44" y="65.5" text-anchor="middle" font-family="Noto Sans SC, Microsoft YaHei, PingFang SC, sans-serif" font-size="10.5" font-weight="700" fill="#ffffff">1</text>
+<text x="59" y="65.5" font-family="Noto Sans SC, Microsoft YaHei, PingFang SC, sans-serif" font-size="11.6" font-weight="700" fill="#143f39">说清需求</text>
+<text x="100.0" y="88.0" text-anchor="middle" font-family="Noto Sans SC, Microsoft YaHei, PingFang SC, sans-serif" font-size="9.4" fill="#5f716e">目标 + 数学公式</text>
+<text x="100.0" y="102.5" text-anchor="middle" font-family="Noto Sans SC, Microsoft YaHei, PingFang SC, sans-serif" font-size="9.4" fill="#5f716e">输入输出 + 张量形状</text>
+<text x="100.0" y="117.0" text-anchor="middle" font-family="Noto Sans SC, Microsoft YaHei, PingFang SC, sans-serif" font-size="9.4" fill="#5f716e">接口 / 文件 / 标记要求</text>
+<line x1="178" y1="85.0" x2="191" y2="85.0" stroke="#1f6f66" stroke-width="2" marker-end="url(#aiArr)"/>
+<rect x="195" y="42" width="150" height="86" rx="11" fill="#ffffff" stroke="#c9dcd7" stroke-width="1.15"/>
+<circle cx="214" cy="61" r="9" fill="#1f6f66"/>
+<text x="214" y="65.5" text-anchor="middle" font-family="Noto Sans SC, Microsoft YaHei, PingFang SC, sans-serif" font-size="10.5" font-weight="700" fill="#ffffff">2</text>
+<text x="229" y="65.5" font-family="Noto Sans SC, Microsoft YaHei, PingFang SC, sans-serif" font-size="11.6" font-weight="700" fill="#143f39">AI 生成或修改</text>
+<text x="270.0" y="88.0" text-anchor="middle" font-family="Noto Sans SC, Microsoft YaHei, PingFang SC, sans-serif" font-size="9.4" fill="#5f716e">外围工程整块生成</text>
+<text x="270.0" y="102.5" text-anchor="middle" font-family="Noto Sans SC, Microsoft YaHei, PingFang SC, sans-serif" font-size="9.4" fill="#5f716e">核心只让它补局部</text>
+<text x="270.0" y="117.0" text-anchor="middle" font-family="Noto Sans SC, Microsoft YaHei, PingFang SC, sans-serif" font-size="9.4" fill="#5f716e">先要方案再要代码</text>
+<line x1="348" y1="85.0" x2="361" y2="85.0" stroke="#1f6f66" stroke-width="2" marker-end="url(#aiArr)"/>
+<rect x="365" y="42" width="150" height="86" rx="11" fill="#ffffff" stroke="#c9dcd7" stroke-width="1.15"/>
+<circle cx="384" cy="61" r="9" fill="#c07a3e"/>
+<text x="384" y="65.5" text-anchor="middle" font-family="Noto Sans SC, Microsoft YaHei, PingFang SC, sans-serif" font-size="10.5" font-weight="700" fill="#ffffff">3</text>
+<text x="399" y="65.5" font-family="Noto Sans SC, Microsoft YaHei, PingFang SC, sans-serif" font-size="11.6" font-weight="700" fill="#143f39">你审 diff</text>
+<text x="440.0" y="88.0" text-anchor="middle" font-family="Noto Sans SC, Microsoft YaHei, PingFang SC, sans-serif" font-size="9.4" fill="#5f716e">只看核心那几行</text>
+<text x="440.0" y="102.5" text-anchor="middle" font-family="Noto Sans SC, Microsoft YaHei, PingFang SC, sans-serif" font-size="9.4" fill="#5f716e">对照 5 个审查点*</text>
+<text x="440.0" y="117.0" text-anchor="middle" font-family="Noto Sans SC, Microsoft YaHei, PingFang SC, sans-serif" font-size="9.4" fill="#5f716e">目标 / 形状 / 索引</text>
+<line x1="518" y1="85.0" x2="531" y2="85.0" stroke="#1f6f66" stroke-width="2" marker-end="url(#aiArr)"/>
+<rect x="535" y="42" width="150" height="86" rx="11" fill="#ffffff" stroke="#c9dcd7" stroke-width="1.15"/>
+<circle cx="554" cy="61" r="9" fill="#1f6f66"/>
+<text x="554" y="65.5" text-anchor="middle" font-family="Noto Sans SC, Microsoft YaHei, PingFang SC, sans-serif" font-size="10.5" font-weight="700" fill="#ffffff">4</text>
+<text x="569" y="65.5" font-family="Noto Sans SC, Microsoft YaHei, PingFang SC, sans-serif" font-size="11.6" font-weight="700" fill="#143f39">跑自检与实验</text>
+<text x="610.0" y="88.0" text-anchor="middle" font-family="Noto Sans SC, Microsoft YaHei, PingFang SC, sans-serif" font-size="9.4" fill="#5f716e">tests/test_ddpm.py</text>
+<text x="610.0" y="102.5" text-anchor="middle" font-family="Noto Sans SC, Microsoft YaHei, PingFang SC, sans-serif" font-size="9.4" fill="#5f716e">单 batch 过拟合</text>
+<text x="610.0" y="117.0" text-anchor="middle" font-family="Noto Sans SC, Microsoft YaHei, PingFang SC, sans-serif" font-size="9.4" fill="#5f716e">真实命令 + 看输出</text>
+<line x1="688" y1="85.0" x2="701" y2="85.0" stroke="#1f6f66" stroke-width="2" marker-end="url(#aiArr)"/>
+<rect x="705" y="42" width="150" height="86" rx="11" fill="#ffffff" stroke="#c9dcd7" stroke-width="1.15"/>
+<circle cx="724" cy="61" r="9" fill="#1f6f66"/>
+<text x="724" y="65.5" text-anchor="middle" font-family="Noto Sans SC, Microsoft YaHei, PingFang SC, sans-serif" font-size="10.5" font-weight="700" fill="#ffffff">5</text>
+<text x="739" y="65.5" font-family="Noto Sans SC, Microsoft YaHei, PingFang SC, sans-serif" font-size="11.6" font-weight="700" fill="#143f39">对照结果迭代</text>
+<text x="780.0" y="88.0" text-anchor="middle" font-family="Noto Sans SC, Microsoft YaHei, PingFang SC, sans-serif" font-size="9.4" fill="#5f716e">图 / loss / 指标</text>
+<text x="780.0" y="102.5" text-anchor="middle" font-family="Noto Sans SC, Microsoft YaHei, PingFang SC, sans-serif" font-size="9.4" fill="#5f716e">错了带报错回第 1 步</text>
+<text x="780.0" y="117.0" text-anchor="middle" font-family="Noto Sans SC, Microsoft YaHei, PingFang SC, sans-serif" font-size="9.4" fill="#5f716e">对了写下结论</text>
+<path d="M 780,130 L 780,140 L 100,140 L 100,132" fill="none" stroke="#c07a3e" stroke-width="1.7" stroke-dasharray="5 4" marker-end="url(#aiArrLoop)"/>
+<rect x="238" y="130" width="404" height="20" rx="6" fill="#ffffff"/>
+<text x="440.0" y="144.0" font-family="Noto Sans SC, Microsoft YaHei, PingFang SC, sans-serif" font-weight="700" fill="#c07a3e" text-anchor="middle"><tspan dy="-0.00" font-size="10.4">发现不对 → 带着报错 / 代码片段 / 期望结果回到第 1 步，而不是整段盲复制</tspan></text>
+<rect x="25" y="166" width="830" height="46" rx="10" fill="#eef6f4" stroke="#c5dcd6" stroke-width="1"/>
+<rect x="37" y="178" width="84" height="22" rx="11" fill="#1f6f66"/>
+<text x="79" y="193.5" text-anchor="middle" font-family="Noto Sans SC, Microsoft YaHei, PingFang SC, sans-serif" font-size="10.6" font-weight="700" fill="#ffffff">AI 主做</text>
+<text x="134.0" y="193.5" font-family="Noto Sans SC, Microsoft YaHei, PingFang SC, sans-serif" font-weight="500" fill="#143f39" text-anchor="start"><tspan dy="-0.00" font-size="11.2">外围工程：数据加载、随机种子、日志、指标、画图、汇总表、样板代码、解释报错、批量改动</tspan></text>
+<rect x="25" y="224" width="830" height="52" rx="10" fill="#fdf6ef" stroke="#e6cfb9" stroke-width="1"/>
+<rect x="37" y="239" width="84" height="22" rx="11" fill="#c07a3e"/>
+<text x="79" y="254.5" text-anchor="middle" font-family="Noto Sans SC, Microsoft YaHei, PingFang SC, sans-serif" font-size="10.6" font-weight="700" fill="#ffffff">你必须</text>
+<text x="134.0" y="249.0" font-family="Noto Sans SC, Microsoft YaHei, PingFang SC, sans-serif" font-weight="600" fill="#6f4520" text-anchor="start"><tspan dy="-0.00" font-size="11.2">核心公式与循环：先自己写 → 再对照 AI 的 diff 查错 → 能合上资料默写；结果是否合理由你判断</tspan></text>
+<text x="134" y="268" font-family="Noto Sans SC, Microsoft YaHei, PingFang SC, sans-serif" font-size="9.8" fill="#8a6a4a">* 五个审查点：随机种子 · 张量形状与广播 · 时间步下标范围 · 训练/采样噪声尺度 · 最后一步是否加噪</text>
+</svg>

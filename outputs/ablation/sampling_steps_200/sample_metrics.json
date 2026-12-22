@@ -1,0 +1,26 @@
+{
+  "experiment": "sampling_steps_200",
+  "label": "跳步采样：1000 → 200 步",
+  "changed": "sample.num_sampling_steps: 1000 → 200",
+  "num_samples": 64,
+  "grid": [
+    8,
+    8
+  ],
+  "seed": 123,
+  "num_sampling_steps_requested": 200,
+  "num_sampling_steps_used": 200,
+  "reverse_mode": "stochastic",
+  "prediction_type": "epsilon",
+  "sampling_seconds": 2.173,
+  "ms_per_reverse_step": 10.87,
+  "pixel_mean_01": 0.10199718177318573,
+  "pixel_std_01": 0.27049732208251953,
+  "contrast_mean_std_01": 0.2651628255844116,
+  "sharpness_mean_abs_laplacian": 0.18625038862228394,
+  "saturation_ratio": 0.8856823979591837,
+  "diversity_mean_pairwise_l2": 9.13171100616455,
+  "low_contrast_tiles_std_lt_0.10": 0,
+  "per_image_std_min": 0.15150633454322815,
+  "per_image_std_mean": 0.2651628255844116
+}

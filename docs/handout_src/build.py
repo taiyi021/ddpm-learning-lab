@@ -27,9 +27,9 @@ REPO_ROOT = SRC_DIR.parent.parent
 BUILD = SRC_DIR / ".build"
 SRC = SRC_DIR / "handout.md"
 
-DOC_TITLE = "DDPM 实验与学习讲义"
+DOC_TITLE = "DDPM 实验与消融讲义"
 REPO_URL = "github.com/taiyi021/ddpm-learning-lab"
-BRANCH = "feat/ddpm-experiment-handout"
+BRANCH = "feat/ddpm-ablation-pycharm-course"
 
 CODE_FENCE_RE = re.compile(r"(^```[^\n]*\n.*?^```[ \t]*$)", re.S | re.M)
 EQ_RE = re.compile(r"\$\$(.+?)\$\$", re.S)
@@ -68,7 +68,11 @@ def collect_toc(md: str) -> List[Tuple[int, str, str]]:
             continue
         m = HEADING_RE.match(line)
         if m:
-            toc.append((len(m.group(1)), clean_heading_text(m.group(2)), m.group(3)))
+            hid = m.group(3)
+            # 附录的小节不再进目录（PDF 书签仍保留），避免目录多出 1 页零散条目
+            if hid in {"sa1", "sa2", "sb1", "sb2", "sb3", "sb4"}:
+                continue
+            toc.append((len(m.group(1)), clean_heading_text(m.group(2)), hid))
     return toc
 
 
@@ -137,17 +141,17 @@ COVER_HTML = f"""
 <section class="cover">
   <div class="cover-band"></div>
   <div class="cover-top">
-    <span class="cover-tag">深度学习 · 生成模型实验</span>
+    <span class="cover-tag">深度学习 · 生成模型实验课程</span>
     <span class="cover-tag-en">DENOISING DIFFUSION PROBABILISTIC MODELS</span>
   </div>
   <div class="cover-main">
-    <div class="cover-kicker">从数学推导到可运行的 PyTorch 实现</div>
-    <div class="cover-title">DDPM 实验与<br/>学习讲义</div>
-    <div class="cover-sub">前向加噪 · 噪声预测 · 反向生成：在 MNIST 上手写一个轻量扩散模型</div>
+    <div class="cover-kicker">PyCharm · Notebook · AI 协作：从零跑通基础实验与消融实验</div>
+    <div class="cover-title">DDPM 实验与<br/>消融讲义</div>
+    <div class="cover-sub">前向加噪 · 噪声预测 · 反向生成：手把手跑通、读懂、默写并做 5 组消融</div>
     <div class="cover-rule"></div>
-    <p class="cover-desc">用闭式公式一步算出任意时刻的含噪图片，训练带时间步嵌入的轻量 U-Net 预测噪声，再从纯高斯噪声出发逐步反向迭代生成手写数字。每个核心模块都按“数学公式 → 直观解释 → 对应代码 → 实验图示”展开，适合在平板上边读边对照仓库代码。</p>
+    <p class="cover-desc">用一个轻量 MNIST DDPM 项目，把“跑通 → 读懂 → 自己敲 → 做消融 → 用 AI 协作”串成一条学习路径：手把手配置 PyCharm 与 Jupyter，逐行对照前向加噪、噪声预测、训练与采样公式，用 5 组消融实验量出每个模块的影响，并教你把外围工程交给 AI、把核心算法牢牢握在自己手里。</p>
     <div class="cover-pills">
-      <span>公式对照代码</span><span>真实运行结果</span><span>新手避坑清单</span><span>平板友好排版</span>
+      <span>PyCharm 零基础</span><span>Notebook 教学</span><span>AI 协作工作流</span><span>5 组消融实验</span><span>核心代码默写</span>
     </div>
   </div>
   <div class="cover-meta">
@@ -155,9 +159,9 @@ COVER_HTML = f"""
     <div><b>分支</b>{BRANCH}</div>
     <div><b>实验环境</b>PyTorch 2.8.0 + CUDA 12.8 · NVIDIA RTX 3060 Laptop GPU</div>
     <div><b>数据集</b>MNIST（28×28 灰度，60,000 张训练图）</div>
-    <div><b>日期</b>2026 年 12 月 21 日</div>
+    <div><b>日期</b>2026 年 12 月 22 日</div>
   </div>
-  <div class="cover-foot">配套代码与结果：<code>src/</code> · <code>outputs/</code> · <code>docs/</code> · 复现命令见附录 B</div>
+  <div class="cover-foot">配套材料：<code>src/</code> · <code>outputs/baseline|ablation/</code> · 两个 Notebook · <code>practice_core.py</code> · 讲义源码 <code>docs/handout_src/</code></div>
 </section>
 """
 

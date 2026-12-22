@@ -1,0 +1,157 @@
+{
+  "baseline": {
+    "name": "baseline",
+    "seed": 42,
+    "device": "auto",
+    "data_dir": "data",
+    "output_dir": "outputs/baseline",
+    "diffusion": {
+      "num_timesteps": 1000,
+      "schedule": "linear",
+      "beta_start": 0.0001,
+      "beta_end": 0.02,
+      "cosine_s": 0.008
+    },
+    "model": {
+      "in_channels": 1,
+      "out_channels": 1,
+      "base_channels": 48,
+      "time_dim": 192,
+      "use_time_embedding": true,
+      "prediction_type": "epsilon"
+    },
+    "train": {
+      "batch_size": 128,
+      "epochs": 16,
+      "learning_rate": 0.0002,
+      "weight_decay": 0.0001,
+      "grad_clip_norm": 1.0,
+      "log_every": 50,
+      "num_workers": 0,
+      "save_snapshots": true,
+      "snapshot_samples": 8,
+      "snapshot_seed": 777
+    },
+    "sample": {
+      "num_samples": 64,
+      "grid_rows": 8,
+      "grid_cols": 8,
+      "seed": 123,
+      "num_sampling_steps": 1000,
+      "reverse_mode": "stochastic",
+      "progress_samples": 4,
+      "progress_seed": 321,
+      "progress_record_steps": [999, 900, 750, 550, 350, 150, 50]
+    },
+    "visual": {
+      "forward_image_index": 0,
+      "forward_timesteps": [0, 100, 250, 400, 550, 700, 850, 999],
+      "forward_noise_seed": 7
+    },
+    "evaluation": {
+      "num_images": 256,
+      "seed": 999
+    }
+  },
+  "ablation": {
+    "output_dir": "outputs/ablation",
+    "checkpoint_for_sampling": "baseline_8ep",
+    "experiments": [
+      {
+        "name": "baseline_8ep",
+        "group": "baseline",
+        "group_label": "消融基线",
+        "label": "消融基线（ε / 线性 β / 随机反向 / 1000 步）",
+        "changed": "—（固定预算：8 epoch）",
+        "train": true,
+        "overrides": {
+          "train": {"epochs": 8, "save_snapshots": false, "log_every": 100}
+        }
+      },
+      {
+        "name": "no_time_embedding",
+        "group": "time_embedding",
+        "group_label": "① 时间步条件",
+        "label": "去掉时间步嵌入（t 完全不进入网络）",
+        "changed": "model.use_time_embedding: true → false",
+        "train": true,
+        "overrides": {
+          "model": {"use_time_embedding": false},
+          "train": {"epochs": 8, "save_snapshots": false, "log_every": 100}
+        }
+      },
+      {
+        "name": "cosine_schedule",
+        "group": "beta_schedule",
+        "group_label": "② 噪声调度",
+        "label": "余弦 schedule 替代线性 β",
+        "changed": "diffusion.schedule: linear → cosine",
+        "train": true,
+        "overrides": {
+          "diffusion": {"schedule": "cosine"},
+          "train": {"epochs": 8, "save_snapshots": false, "log_every": 100}
+        }
+      },
+      {
+        "name": "predict_x0",
+        "group": "prediction_target",
+        "group_label": "⑤ 预测目标",
+        "label": "预测 x₀ 替代预测 ε",
+        "changed": "model.prediction_type: epsilon → x0",
+        "train": true,
+        "overrides": {
+          "model": {"prediction_type": "x0"},
+          "train": {"epochs": 8, "save_snapshots": false, "log_every": 100}
+        }
+      },
+      {
+        "name": "sampling_deterministic",
+        "group": "reverse_noise",
+        "group_label": "③ 反向采样噪声",
+        "label": "确定性反向（每一步都不加 z）",
+        "changed": "sample.reverse_mode: stochastic → deterministic",
+        "train": false,
+        "base_checkpoint": "baseline_8ep",
+        "overrides": {
+          "sample": {"reverse_mode": "deterministic"}
+        }
+      },
+      {
+        "name": "sampling_noisy_last",
+        "group": "reverse_noise",
+        "group_label": "③ 反向采样噪声",
+        "label": "错误地在最后一步仍加噪（负索引写法）",
+        "changed": "sample.reverse_mode: stochastic → noisy_last",
+        "train": false,
+        "base_checkpoint": "baseline_8ep",
+        "overrides": {
+          "sample": {"reverse_mode": "noisy_last"}
+        }
+      },
+      {
+        "name": "sampling_steps_200",
+        "group": "sampling_steps",
+        "group_label": "④ 采样步数",
+        "label": "跳步采样：1000 → 200 步",
+        "changed": "sample.num_sampling_steps: 1000 → 200",
+        "train": false,
+        "base_checkpoint": "baseline_8ep",
+        "overrides": {
+          "sample": {"num_sampling_steps": 200}
+        }
+      },
+      {
+        "name": "sampling_steps_50",
+        "group": "sampling_steps",
+        "group_label": "④ 采样步数",
+        "label": "跳步采样：1000 → 50 步",
+        "changed": "sample.num_sampling_steps: 1000 → 50",
+        "train": false,
+        "base_checkpoint": "baseline_8ep",
+        "overrides": {
+          "sample": {"num_sampling_steps": 50}
+        }
+      }
+    ]
+  }
+}

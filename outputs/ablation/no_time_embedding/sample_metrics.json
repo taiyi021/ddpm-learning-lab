@@ -1,0 +1,26 @@
+{
+  "experiment": "no_time_embedding",
+  "label": "去掉时间步嵌入（t 完全不进入网络）",
+  "changed": "model.use_time_embedding: true → false",
+  "num_samples": 64,
+  "grid": [
+    8,
+    8
+  ],
+  "seed": 123,
+  "num_sampling_steps_requested": 1000,
+  "num_sampling_steps_used": 1000,
+  "reverse_mode": "stochastic",
+  "prediction_type": "epsilon",
+  "sampling_seconds": 10.43,
+  "ms_per_reverse_step": 10.43,
+  "pixel_mean_01": 0.12981556355953217,
+  "pixel_std_01": 0.28226998448371887,
+  "contrast_mean_std_01": 0.26358139514923096,
+  "sharpness_mean_abs_laplacian": 0.22144077718257904,
+  "saturation_ratio": 0.7499402104591837,
+  "diversity_mean_pairwise_l2": 9.655220985412598,
+  "low_contrast_tiles_std_lt_0.10": 0,
+  "per_image_std_min": 0.10732095688581467,
+  "per_image_std_mean": 0.26358139514923096
+}

@@ -1,0 +1,26 @@
+{
+  "experiment": "cosine_schedule",
+  "label": "余弦 schedule 替代线性 β",
+  "changed": "diffusion.schedule: linear → cosine",
+  "num_samples": 64,
+  "grid": [
+    8,
+    8
+  ],
+  "seed": 123,
+  "num_sampling_steps_requested": 1000,
+  "num_sampling_steps_used": 1000,
+  "reverse_mode": "stochastic",
+  "prediction_type": "epsilon",
+  "sampling_seconds": 11.276,
+  "ms_per_reverse_step": 11.28,
+  "pixel_mean_01": 0.10156232118606567,
+  "pixel_std_01": 0.27156639099121094,
+  "contrast_mean_std_01": 0.2649974524974823,
+  "sharpness_mean_abs_laplacian": 0.1733272671699524,
+  "saturation_ratio": 0.8981186224489796,
+  "diversity_mean_pairwise_l2": 8.934518814086914,
+  "low_contrast_tiles_std_lt_0.10": 0,
+  "per_image_std_min": 0.16836048662662506,
+  "per_image_std_mean": 0.2649974524974823
+}

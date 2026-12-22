@@ -1,0 +1,26 @@
+{
+  "experiment": "sampling_deterministic",
+  "label": "确定性反向（每一步都不加 z）",
+  "changed": "sample.reverse_mode: stochastic → deterministic",
+  "num_samples": 64,
+  "grid": [
+    8,
+    8
+  ],
+  "seed": 123,
+  "num_sampling_steps_requested": 1000,
+  "num_sampling_steps_used": 1000,
+  "reverse_mode": "deterministic",
+  "prediction_type": "epsilon",
+  "sampling_seconds": 10.074,
+  "ms_per_reverse_step": 10.07,
+  "pixel_mean_01": 0.005854406394064426,
+  "pixel_std_01": 0.050609033554792404,
+  "contrast_mean_std_01": 0.04518278315663338,
+  "sharpness_mean_abs_laplacian": 0.024783704429864883,
+  "saturation_ratio": 0.9837372448979592,
+  "diversity_mean_pairwise_l2": 0.9000381231307983,
+  "low_contrast_tiles_std_lt_0.10": 64,
+  "per_image_std_min": 7.237422687467188e-05,
+  "per_image_std_mean": 0.04518278315663338
+}

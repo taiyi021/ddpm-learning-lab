@@ -1,0 +1,26 @@
+{
+  "experiment": "sampling_noisy_last",
+  "label": "错误地在最后一步仍加噪（负索引写法）",
+  "changed": "sample.reverse_mode: stochastic → noisy_last",
+  "num_samples": 64,
+  "grid": [
+    8,
+    8
+  ],
+  "seed": 123,
+  "num_sampling_steps_requested": 1000,
+  "num_sampling_steps_used": 1000,
+  "reverse_mode": "noisy_last",
+  "prediction_type": "epsilon",
+  "sampling_seconds": 10.808,
+  "ms_per_reverse_step": 10.81,
+  "pixel_mean_01": 0.2559998631477356,
+  "pixel_std_01": 0.32905134558677673,
+  "contrast_mean_std_01": 0.3277975618839264,
+  "sharpness_mean_abs_laplacian": 1.0264986753463745,
+  "saturation_ratio": 0.5349968112244898,
+  "diversity_mean_pairwise_l2": 12.606465339660645,
+  "low_contrast_tiles_std_lt_0.10": 0,
+  "per_image_std_min": 0.2932374179363251,
+  "per_image_std_mean": 0.3277975618839264
+}

@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 372" width="880" height="372">
+<defs>
+<marker id="abArr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5f716e"/></marker>
+</defs>
+<text x="20.0" y="22.0" font-family="Noto Sans SC, Microsoft YaHei, PingFang SC, sans-serif" font-weight="700" fill="#143f39" text-anchor="start"><tspan dy="-0.00" font-size="13.5">消融设计：固定一个基线，每次只改一个因素，观察“改了什么 → 结果怎么变”</tspan></text>
+<rect x="180" y="34" width="520" height="56" rx="12" fill="#eef6f4" stroke="#9ec4bb" stroke-width="1.3"/>
+<text x="440.0" y="56.0" font-family="Noto Sans SC, Microsoft YaHei, PingFang SC, sans-serif" font-weight="700" fill="#143f39" text-anchor="middle"><tspan dy="-0.00" font-size="12.4">消融基线 baseline_8ep：8 epoch = 3,744 步，seed=42，batch=128</tspan></text>
+<text x="440.0" y="76.0" font-family="Noto Sans SC, Microsoft YaHei, PingFang SC, sans-serif" font-weight="500" fill="#355e58" text-anchor="middle"><tspan dy="-0.00" font-size="10.4">ε 预测 · 线性 β · 随机反向 · 1000 步 · 采样 64 张（seed=123）</tspan></text>
+<path d="M 205,90 C 205,116 98.0,108 98.0,136" fill="none" stroke="#5f716e" stroke-width="1.3" marker-end="url(#abArr)" opacity="0.75"/>
+<rect x="18" y="138" width="160" height="180" rx="11" fill="#ffffff" stroke="#cfdcd8" stroke-width="1.1"/>
+<path d="M 29,138 H 167 Q 178,138 178,149 V 172 H 18 V 149 Q 18,138 29,138 Z" fill="#c07a3e" opacity="0.13"/>
+<circle cx="36" cy="155" r="7.2" fill="#c07a3e"/>
+<text x="36" y="159" text-anchor="middle" font-family="Noto Sans SC, Microsoft YaHei, PingFang SC, sans-serif" font-size="9.2" font-weight="700" fill="#ffffff">1</text>
+<text x="49" y="159.5" font-family="Noto Sans SC, Microsoft YaHei, PingFang SC, sans-serif" font-size="11.3" font-weight="700" fill="#143f39">① 时间步条件</text>
+<text x="30.0" y="194.0" font-family="Noto Sans SC, Microsoft YaHei, PingFang SC, sans-serif" font-weight="600" fill="#22322f" text-anchor="start"><tspan dy="-0.00" font-size="10.2">有 time embedding</tspan></text>
+<text x="30.0" y="213.0" font-family="Noto Sans SC, Microsoft YaHei, PingFang SC, sans-serif" font-weight="400" fill="#22322f" text-anchor="start"><tspan dy="-0.00" font-size="10.2">vs 去掉 time embedding</tspan></text>
+<text x="30.0" y="232.0" font-family="Noto Sans SC, Microsoft YaHei, PingFang SC, sans-serif" font-weight="400" fill="#22322f" text-anchor="start"><tspan dy="-0.00" font-size="10.2">（t 完全不进入网络）</tspan></text>
+<text x="30.0" y="251.0" font-family="Noto Sans SC, Microsoft YaHei, PingFang SC, sans-serif" font-weight="400" fill="#5f716e" text-anchor="start"><tspan dy="-0.00" font-size="10.2">use_time_embedding</tspan></text>
+<rect x="28" y="290" width="140" height="19" rx="9.5" fill="#c07a3e" opacity="0.13"/>
+<text x="98.0" y="303.4" text-anchor="middle" font-family="Noto Sans SC, Microsoft YaHei, PingFang SC, sans-serif" font-size="9.8" font-weight="700" fill="#c07a3e">重新训练（新权重）</text>
+<path d="M 268.0,90 C 268.0,116 268.0,108 268.0,136" fill="none" stroke="#5f716e" stroke-width="1.3" marker-end="url(#abArr)" opacity="0.75"/>
+<rect x="188" y="138" width="160" height="180" rx="11" fill="#ffffff" stroke="#cfdcd8" stroke-width="1.1"/>
+<path d="M 199,138 H 337 Q 348,138 348,149 V 172 H 188 V 149 Q 188,138 199,138 Z" fill="#3d6fa3" opacity="0.13"/>
+<circle cx="206" cy="155" r="7.2" fill="#3d6fa3"/>
+<text x="206" y="159" text-anchor="middle" font-family="Noto Sans SC, Microsoft YaHei, PingFang SC, sans-serif" font-size="9.2" font-weight="700" fill="#ffffff">2</text>
+<text x="219" y="159.5" font-family="Noto Sans SC, Microsoft YaHei, PingFang SC, sans-serif" font-size="11.3" font-weight="700" fill="#143f39">② 噪声调度</text>
+<text x="200.0" y="194.0" font-family="Noto Sans SC, Microsoft YaHei, PingFang SC, sans-serif" font-weight="600" fill="#22322f" text-anchor="start"><tspan dy="-0.00" font-size="10.2">线性 β（1e-4 → 0.02）</tspan></text>
+<text x="200.0" y="213.0" font-family="Noto Sans SC, Microsoft YaHei, PingFang SC, sans-serif" font-weight="400" fill="#22322f" text-anchor="start"><tspan dy="-0.00" font-size="10.2">vs 余弦 schedule</tspan></text>
+<text x="200.0" y="232.0" font-family="Noto Sans SC, Microsoft YaHei, PingFang SC, sans-serif" font-weight="400" fill="#22322f" text-anchor="start"><tspan dy="-0.00" font-size="10.2">cosine_s = 0.008</tspan></text>
+<text x="200.0" y="251.0" font-family="Noto Sans SC, Microsoft YaHei, PingFang SC, sans-serif" font-weight="400" fill="#5f716e" text-anchor="start"><tspan dy="-0.00" font-size="10.2">schedule</tspan></text>
+<rect x="198" y="290" width="140" height="19" rx="9.5" fill="#c07a3e" opacity="0.13"/>
+<text x="268.0" y="303.4" text-anchor="middle" font-family="Noto Sans SC, Microsoft YaHei, PingFang SC, sans-serif" font-size="9.8" font-weight="700" fill="#c07a3e">重新训练（新权重）</text>
+<path d="M 438.0,90 C 438.0,116 438.0,108 438.0,136" fill="none" stroke="#5f716e" stroke-width="1.3" marker-end="url(#abArr)" opacity="0.75"/>
+<rect x="358" y="138" width="160" height="180" rx="11" fill="#ffffff" stroke="#cfdcd8" stroke-width="1.1"/>
+<path d="M 369,138 H 507 Q 518,138 518,149 V 172 H 358 V 149 Q 358,138 369,138 Z" fill="#8a5aa8" opacity="0.13"/>
+<circle cx="376" cy="155" r="7.2" fill="#8a5aa8"/>
+<text x="376" y="159" text-anchor="middle" font-family="Noto Sans SC, Microsoft YaHei, PingFang SC, sans-serif" font-size="9.2" font-weight="700" fill="#ffffff">3</text>
+<text x="389" y="159.5" font-family="Noto Sans SC, Microsoft YaHei, PingFang SC, sans-serif" font-size="11.3" font-weight="700" fill="#143f39">③ 反向采样噪声</text>
+<text x="370.0" y="194.0" font-family="Noto Sans SC, Microsoft YaHei, PingFang SC, sans-serif" font-weight="600" fill="#22322f" text-anchor="start"><tspan dy="-0.00" font-size="10.2">随机反向（基线）</tspan></text>
+<text x="370.0" y="213.0" font-family="Noto Sans SC, Microsoft YaHei, PingFang SC, sans-serif" font-weight="400" fill="#22322f" text-anchor="start"><tspan dy="-0.00" font-size="10.2">vs 确定性（每步 z≡0）</tspan></text>
+<text x="370.0" y="232.0" font-family="Noto Sans SC, Microsoft YaHei, PingFang SC, sans-serif" font-weight="400" fill="#22322f" text-anchor="start"><tspan dy="-0.00" font-size="10.2">vs 末步错误加噪*</tspan></text>
+<text x="370.0" y="251.0" font-family="Noto Sans SC, Microsoft YaHei, PingFang SC, sans-serif" font-weight="400" fill="#5f716e" text-anchor="start"><tspan dy="-0.00" font-size="10.2">reverse_mode</tspan></text>
+<rect x="368" y="290" width="140" height="19" rx="9.5" fill="#4f7a58" opacity="0.13"/>
+<text x="438.0" y="303.4" text-anchor="middle" font-family="Noto Sans SC, Microsoft YaHei, PingFang SC, sans-serif" font-size="9.8" font-weight="700" fill="#4f7a58">仅采样（沿用基线权重）</text>
+<path d="M 608.0,90 C 608.0,116 608.0,108 608.0,136" fill="none" stroke="#5f716e" stroke-width="1.3" marker-end="url(#abArr)" opacity="0.75"/>
+<rect x="528" y="138" width="160" height="180" rx="11" fill="#ffffff" stroke="#cfdcd8" stroke-width="1.1"/>
+<path d="M 539,138 H 677 Q 688,138 688,149 V 172 H 528 V 149 Q 528,138 539,138 Z" fill="#4f8a5b" opacity="0.13"/>
+<circle cx="546" cy="155" r="7.2" fill="#4f8a5b"/>
+<text x="546" y="159" text-anchor="middle" font-family="Noto Sans SC, Microsoft YaHei, PingFang SC, sans-serif" font-size="9.2" font-weight="700" fill="#ffffff">4</text>
+<text x="559" y="159.5" font-family="Noto Sans SC, Microsoft YaHei, PingFang SC, sans-serif" font-size="11.3" font-weight="700" fill="#143f39">④ 采样步数</text>
+<text x="540.0" y="194.0" font-family="Noto Sans SC, Microsoft YaHei, PingFang SC, sans-serif" font-weight="600" fill="#22322f" text-anchor="start"><tspan dy="-0.00" font-size="10.2">1000 步（基线）</tspan></text>
+<text x="540.0" y="213.0" font-family="Noto Sans SC, Microsoft YaHei, PingFang SC, sans-serif" font-weight="400" fill="#22322f" text-anchor="start"><tspan dy="-0.00" font-size="10.2">vs 200 步</tspan></text>
+<text x="540.0" y="232.0" font-family="Noto Sans SC, Microsoft YaHei, PingFang SC, sans-serif" font-weight="400" fill="#22322f" text-anchor="start"><tspan dy="-0.00" font-size="10.2">vs 50 步（均匀跳步）</tspan></text>
+<text x="540.0" y="251.0" font-family="Noto Sans SC, Microsoft YaHei, PingFang SC, sans-serif" font-weight="400" fill="#5f716e" text-anchor="start"><tspan dy="-0.00" font-size="10.2">num_sampling_steps</tspan></text>
+<rect x="538" y="290" width="140" height="19" rx="9.5" fill="#4f7a58" opacity="0.13"/>
+<text x="608.0" y="303.4" text-anchor="middle" font-family="Noto Sans SC, Microsoft YaHei, PingFang SC, sans-serif" font-size="9.8" font-weight="700" fill="#4f7a58">仅采样（沿用基线权重）</text>
+<path d="M 675,90 C 675,116 778.0,108 778.0,136" fill="none" stroke="#5f716e" stroke-width="1.3" marker-end="url(#abArr)" opacity="0.75"/>
+<rect x="698" y="138" width="160" height="180" rx="11" fill="#ffffff" stroke="#cfdcd8" stroke-width="1.1"/>
+<path d="M 709,138 H 847 Q 858,138 858,149 V 172 H 698 V 149 Q 698,138 709,138 Z" fill="#b05a6a" opacity="0.13"/>
+<circle cx="716" cy="155" r="7.2" fill="#b05a6a"/>
+<text x="716" y="159" text-anchor="middle" font-family="Noto Sans SC, Microsoft YaHei, PingFang SC, sans-serif" font-size="9.2" font-weight="700" fill="#ffffff">5</text>
+<text x="729" y="159.5" font-family="Noto Sans SC, Microsoft YaHei, PingFang SC, sans-serif" font-size="11.3" font-weight="700" fill="#143f39">⑤ 预测目标</text>
+<text x="710.0" y="194.0" font-family="Noto Sans SC, Microsoft YaHei, PingFang SC, sans-serif" font-weight="600" fill="#22322f" text-anchor="start"><tspan dy="-0.00" font-size="10.2">预测噪声 ε（基线）</tspan></text>
+<text x="710.0" y="213.0" font-family="Noto Sans SC, Microsoft YaHei, PingFang SC, sans-serif" font-weight="400" fill="#22322f" text-anchor="start"><tspan dy="-0.00" font-size="10.2">vs 预测干净图 x</tspan><tspan dy="3.06" font-size="7.1">0</tspan></text>
+<text x="710.0" y="232.0" font-family="Noto Sans SC, Microsoft YaHei, PingFang SC, sans-serif" font-weight="400" fill="#22322f" text-anchor="start"><tspan dy="-0.00" font-size="10.2">（裁剪到 [-1,1]）</tspan></text>
+<text x="710.0" y="251.0" font-family="Noto Sans SC, Microsoft YaHei, PingFang SC, sans-serif" font-weight="400" fill="#5f716e" text-anchor="start"><tspan dy="-0.00" font-size="10.2">prediction_type</tspan></text>
+<rect x="708" y="290" width="140" height="19" rx="9.5" fill="#c07a3e" opacity="0.13"/>
+<text x="778.0" y="303.4" text-anchor="middle" font-family="Noto Sans SC, Microsoft YaHei, PingFang SC, sans-serif" font-size="9.8" font-weight="700" fill="#c07a3e">重新训练（新权重）</text>
+<text x="440.0" y="340.0" font-family="Noto Sans SC, Microsoft YaHei, PingFang SC, sans-serif" font-weight="400" fill="#5f716e" text-anchor="middle"><tspan dy="-0.00" font-size="10.4">每次只改一个因素：训练型实验统一 seed=42 / batch=128 / 8 epoch；采样型实验不重训，复用 baseline_8ep 的权重，只改采样设置。</tspan></text>
+<text x="440.0" y="358.0" font-family="Noto Sans SC, Microsoft YaHei, PingFang SC, sans-serif" font-weight="400" fill="#5f716e" text-anchor="middle"><tspan dy="-0.00" font-size="10.2">*“末步错误加噪” = 故意在 t=0 使用 alpha_bar[-1] 的负索引写法（见 6.3 节），用来反证“最后一步不能加噪声”。</tspan></text>
+</svg>

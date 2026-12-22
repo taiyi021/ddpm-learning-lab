@@ -1,0 +1,26 @@
+{
+  "experiment": "baseline_8ep",
+  "label": "消融基线（ε / 线性 β / 随机反向 / 1000 步）",
+  "changed": "—（固定预算：8 epoch）",
+  "num_samples": 64,
+  "grid": [
+    8,
+    8
+  ],
+  "seed": 123,
+  "num_sampling_steps_requested": 1000,
+  "num_sampling_steps_used": 1000,
+  "reverse_mode": "stochastic",
+  "prediction_type": "epsilon",
+  "sampling_seconds": 11.298,
+  "ms_per_reverse_step": 11.3,
+  "pixel_mean_01": 0.1019974946975708,
+  "pixel_std_01": 0.2700112462043762,
+  "contrast_mean_std_01": 0.2634257674217224,
+  "sharpness_mean_abs_laplacian": 0.19155625998973846,
+  "saturation_ratio": 0.8838089923469388,
+  "diversity_mean_pairwise_l2": 9.163165092468262,
+  "low_contrast_tiles_std_lt_0.10": 0,
+  "per_image_std_min": 0.1580885648727417,
+  "per_image_std_mean": 0.2634257674217224
+}

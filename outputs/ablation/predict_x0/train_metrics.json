@@ -1,0 +1,136 @@
+{
+  "experiment": "predict_x0",
+  "label": "预测 x₀ 替代预测 ε",
+  "prediction_type": "x0",
+  "schedule": "linear",
+  "use_time_embedding": true,
+  "config": {
+    "name": "predict_x0",
+    "seed": 42,
+    "device": "auto",
+    "data_dir": "data",
+    "output_dir": "outputs/ablation/predict_x0",
+    "diffusion": {
+      "num_timesteps": 1000,
+      "schedule": "linear",
+      "beta_start": 0.0001,
+      "beta_end": 0.02,
+      "cosine_s": 0.008
+    },
+    "model": {
+      "in_channels": 1,
+      "out_channels": 1,
+      "base_channels": 48,
+      "time_dim": 192,
+      "use_time_embedding": true,
+      "prediction_type": "x0"
+    },
+    "train": {
+      "batch_size": 128,
+      "epochs": 8,
+      "learning_rate": 0.0002,
+      "weight_decay": 0.0001,
+      "grad_clip_norm": 1.0,
+      "log_every": 100,
+      "num_workers": 0,
+      "save_snapshots": false,
+      "snapshot_samples": 8,
+      "snapshot_seed": 777
+    },
+    "sample": {
+      "num_samples": 64,
+      "grid_rows": 8,
+      "grid_cols": 8,
+      "seed": 123,
+      "num_sampling_steps": 1000,
+      "reverse_mode": "stochastic",
+      "progress_samples": 4,
+      "progress_seed": 321,
+      "progress_record_steps": [
+        999,
+        900,
+        750,
+        550,
+        350,
+        150,
+        50
+      ]
+    },
+    "visual": {
+      "forward_image_index": 0,
+      "forward_timesteps": [
+        0,
+        100,
+        250,
+        400,
+        550,
+        700,
+        850,
+        999
+      ],
+      "forward_noise_seed": 7
+    },
+    "evaluation": {
+      "num_images": 256,
+      "seed": 999
+    },
+    "is_ablation": true,
+    "group": "prediction_target",
+    "group_label": "⑤ 预测目标",
+    "label": "预测 x₀ 替代预测 ε",
+    "changed": "model.prediction_type: epsilon → x0",
+    "train_experiment": true,
+    "base_checkpoint": "baseline_8ep"
+  },
+  "environment": {
+    "python": "3.9.25",
+    "torch": "2.8.0+cu128",
+    "cuda": "12.8",
+    "device": "cuda",
+    "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU"
+  },
+  "model": {
+    "name": "TinyUNet",
+    "params_total": 2204833,
+    "base_channels": 48,
+    "time_dim": 192,
+    "use_time_embedding": true
+  },
+  "data": {
+    "name": "MNIST",
+    "train_size": 60000,
+    "batch_size": 128,
+    "steps_per_epoch": 468
+  },
+  "training": {
+    "epochs": 8,
+    "global_steps": 3744,
+    "elapsed_sec": 291.33,
+    "sec_per_step": 0.0778,
+    "optimizer": "AdamW",
+    "learning_rate": 0.0002,
+    "weight_decay": 0.0001,
+    "grad_clip_norm": 1.0
+  },
+  "loss": {
+    "target": "x0",
+    "initial_mean": 0.2986520305275917,
+    "initial_window_steps": 20,
+    "final_mean": 0.14759622141718864,
+    "final_window_steps": 100,
+    "min_step_loss": 0.11358577758073807,
+    "min_step_loss_at_step": 3647,
+    "drop_percent": 50.58,
+    "final_step_loss": 0.161556214094162,
+    "epoch_means": [
+      0.16885869873639864,
+      0.15258729045526084,
+      0.15124537127140242,
+      0.14967785220051932,
+      0.15004401082475471,
+      0.1486906965350748,
+      0.14757076655633938,
+      0.14828797830985144
+    ]
+  }
+}
